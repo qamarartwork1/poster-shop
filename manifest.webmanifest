@@ -1,0 +1,27 @@
+{
+  "name": "بوستر شوب — بوست لمحلك في دقيقة",
+  "short_name": "بوستر شوب",
+  "description": "بوسترات وعروض جاهزة لمحلات مصر، بمقاسات بوست وستوري ولافتة ورول أب.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B2440",
+  "theme_color": "#0B2440",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
