@@ -3,18 +3,212 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0F3D2E">
+<meta name="theme-color" content="#0B2440">
 <title>بوستر شوب — بوست لمحلك في دقيقة</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgc2hhcGUtcmVuZGVyaW5nPSJnZW9tZXRyaWNQcmVjaXNpb24iPgogIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSIjMEIyNDQwIi8+CiAgPHJlY3QgeD0iMTA2IiB5PSI1OCIgd2lkdGg9IjMwMCIgaGVpZ2h0PSIzOTYiIHJ4PSIyMCIgZmlsbD0iI0ZGRkZGRiIvPgogIDxyZWN0IHg9IjE1MCIgeT0iMTE4IiB3aWR0aD0iMjEyIiBoZWlnaHQ9IjQ2IiByeD0iOCIgZmlsbD0iIzBCMjQ0MCIvPgogIDxjaXJjbGUgY3g9IjMyMiIgY3k9IjM1NiIgcj0iNzgiIGZpbGw9IiNFRkU0NEUiLz4KPC9zdmc+Cg==">
+<link rel="apple-touch-icon" href="icons/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400..900&family=Lalezar&family=Reem+Kufi:wght@400..700&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css">
+<style>
+/* css/app.css */
+/* ===== بوستر شوب — واجهة ===== */
+:root{
+  --ink:#14201B;
+  --muted:#6B7A72;
+  --line:#E2E5E1;
+  --bg:#F6F5F2;
+  --card:#FFFFFF;
+  --brand:#0F3D2E;
+  --gold:#E0B347;
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo',system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--ink);
+  font-size:15px;line-height:1.6;
+  padding-bottom:104px;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2{margin:0;font-weight:800}
+button{font-family:inherit}
+
+.top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 16px 12px;
+  background:var(--brand);color:#fff;
+  position:sticky;top:0;z-index:20;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{
+  width:40px;height:40px;border-radius:11px;background:var(--gold);color:#1A1508;
+  display:grid;place-items:center;font-family:'Lalezar',sans-serif;font-size:25px;padding-top:2px;
+}
+.brand h1{font-size:17px;line-height:1.2}
+.brand p{margin:2px 0 0;font-size:11.5px;opacity:.7;font-weight:500}
+
+main{max-width:560px;margin:0 auto;padding:0 14px}
+
+.stage{padding:14px 0 6px}
+.canvasWrap{
+  background:#EDEBE6;border-radius:var(--radius);padding:10px;
+  display:flex;justify-content:center;
+  box-shadow:0 1px 0 rgba(0,0,0,.04);
+}
+#poster{
+  display:block;width:auto;height:auto;
+  max-width:100%;max-height:46vh;
+  border-radius:8px;
+  box-shadow:0 10px 30px rgba(15,35,28,.18);
+  background:#fff;
+}
+.sizes{display:flex;gap:8px;margin-top:12px}
+.sizes button{
+  flex:1;padding:11px 8px;border-radius:12px;border:1.5px solid var(--line);
+  background:#fff;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;
+}
+.sizes button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.block{
+  background:var(--card);border-radius:var(--radius);
+  padding:16px;margin:14px 0;
+  box-shadow:0 1px 0 rgba(0,0,0,.03);
+}
+.block h2{font-size:14px;margin-bottom:12px;color:var(--ink)}
+.block h2::after{
+  content:'';display:block;width:26px;height:3px;border-radius:2px;
+  background:var(--gold);margin-top:6px;
+}
+
+.tpls{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.tpls::-webkit-scrollbar{display:none}
+.tpl{
+  flex:0 0 auto;width:92px;border:2px solid transparent;border-radius:12px;
+  background:#F1EFEA;padding:5px;cursor:pointer;scroll-snap-align:start;
+  display:flex;flex-direction:column;gap:6px;
+}
+.tpl.on{border-color:var(--brand);background:#fff}
+.tpl canvas{width:100%;height:auto;display:block;border-radius:7px;background:#fff}
+.tpl span{font-size:11px;font-weight:700;text-align:center;color:var(--muted);line-height:1.25}
+.tpl.on span{color:var(--ink)}
+
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.field input,.field textarea{
+  width:100%;padding:12px 13px;border-radius:12px;border:1.5px solid var(--line);
+  background:#FAFAF8;font-family:inherit;font-size:15px;color:var(--ink);
+  transition:border-color .15s,background .15s;
+}
+.field textarea{resize:vertical;min-height:84px;line-height:1.7}
+.field input:focus,.field textarea:focus{
+  outline:none;border-color:var(--brand);background:#fff;
+}
+.field input::placeholder,.field textarea::placeholder{color:#A9B4AE}
+
+.logoRow{display:flex;gap:10px;align-items:center}
+.upload{
+  flex:1;display:block;text-align:center;padding:12px;border-radius:12px;
+  border:1.5px dashed #C9D0CA;background:#FAFAF8;font-size:13.5px;font-weight:700;
+  color:var(--brand);cursor:pointer;
+}
+.upload input{display:none}
+.hint{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.55}
+
+.colors{display:flex;gap:10px;margin-top:14px}
+.color{flex:1;display:flex;align-items:center;gap:9px;background:#FAFAF8;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px}
+.color input{
+  -webkit-appearance:none;appearance:none;border:none;width:34px;height:34px;
+  border-radius:9px;padding:0;background:none;cursor:pointer;
+}
+.color input::-webkit-color-swatch-wrapper{padding:0}
+.color input::-webkit-color-swatch{border:1px solid rgba(0,0,0,.12);border-radius:9px}
+.color span{font-size:12px;font-weight:700;color:var(--muted)}
+
+.palettes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.palettes button{
+  width:38px;height:38px;border-radius:11px;border:2px solid #fff;
+  box-shadow:0 0 0 1.5px var(--line);cursor:pointer;padding:0;overflow:hidden;
+  display:grid;grid-template-rows:1fr 1fr;
+}
+.palettes button i{display:block}
+
+.switchRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 12px}
+.switchRow>span{font-size:13.5px;font-weight:700;color:var(--ink)}
+.seg{display:flex;background:#EFEEE9;border-radius:11px;padding:3px}
+.seg button{
+  border:none;background:none;padding:7px 14px;border-radius:9px;
+  font-size:13px;font-weight:800;color:var(--muted);cursor:pointer;
+}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.toggle{position:relative;display:inline-block;width:48px;height:28px;flex:0 0 auto}
+.toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle i{
+  position:absolute;inset:0;background:#D8DBD6;border-radius:99px;transition:.18s;
+}
+.toggle i::after{
+  content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;
+  border-radius:50%;background:#fff;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.2);
+}
+.toggle input:checked+i{background:var(--brand)}
+.toggle input:checked+i::after{transform:translateX(-20px)}
+
+.spacer{height:8px}
+
+.bar{
+  position:fixed;inset-inline:0;bottom:0;z-index:30;
+  display:flex;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(246,245,242,.94);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+  max-width:560px;margin:0 auto;
+}
+.primary{
+  flex:1;border:none;border-radius:14px;padding:15px;font-size:15.5px;font-weight:800;
+  background:var(--brand);color:#fff;cursor:pointer;
+}
+.primary:active{transform:scale(.99)}
+.ghost{
+  border:1.5px solid var(--line);background:#fff;border-radius:14px;
+  padding:13px 18px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;
+}
+.top .ghost{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-size:12.5px;padding:9px 12px;border-radius:11px}
+.ghost.small{padding:11px 14px;font-size:12.5px}
+
+.toast{
+  position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);
+  background:rgba(20,32,27,.94);color:#fff;padding:12px 20px;border-radius:12px;
+  font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.22s;z-index:40;
+  max-width:88vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.iosHint{
+  position:fixed;inset:0;background:rgba(20,32,27,.6);z-index:50;
+  display:grid;place-items:center;padding:24px;
+}
+.iosHint[hidden]{display:none}
+.iosHint p{
+  background:#fff;border-radius:16px;padding:20px;font-size:14px;font-weight:600;
+  margin:0 0 12px;line-height:1.7;text-align:center;
+}
+.iosHint .primary{width:100%}
+.iosHint{grid-auto-rows:min-content;align-content:center}
+
+</style>
 </head>
 <body>
 
 <header class="top">
   <div class="brand">
-    <span class="mark">ب</span>
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 512 512" width="34" height="34">
+      <rect width="512" height="512" rx="116" fill="#0B2440"/>
+      <rect x="106" y="58" width="300" height="396" rx="20" fill="#FFFFFF"/>
+      <rect x="150" y="118" width="212" height="46" rx="8" fill="#0B2440"/>
+      <circle cx="322" cy="356" r="78" fill="#EFE44E"/>
+    </svg></span>
     <div>
       <h1>بوستر شوب</h1>
       <p>بوست لمحلك في دقيقة</p>
@@ -69,6 +263,17 @@
     </div>
     <p class="hint" id="logoHint">من غير لوجو؟ هنحط أول حرف من اسم المحل في مربع بلون المحل.</p>
 
+    <div id="photoBlock" style="display:none">
+      <div class="logoRow">
+        <label class="upload" for="f-photo">
+          <span id="photoLabel">ارفع صورة المنتج</span>
+          <input id="f-photo" type="file" accept="image/*">
+        </label>
+        <button class="ghost small" id="btnNoPhoto" type="button">شيل الصورة</button>
+      </div>
+      <p class="hint">القالب ده فيه مكان لصورة منتجك. من غير صورة هيفضل إطار فاضي مكتوب عليه مكان الصورة.</p>
+    </div>
+
     <div class="colors">
       <label class="color">
         <input id="f-c1" type="color" value="#0F3D2E">
@@ -115,9 +320,2598 @@
   <button type="button" class="primary" id="iosClose">تمام</button>
 </div>
 
-<script src="js/engine.js"></script>
-<script src="js/templates.js"></script>
-<script src="js/samples.js"></script>
-<script src="js/app.js"></script>
+<script>
+/* js/engine.js */
+/* ============================================================
+   بوستر شوب — محرك الرسم
+   كل حاجة بتترسم على canvas عشان الـ PNG يطلع بالظبط زي اللي شايفه
+   ============================================================ */
+window.Eng = (function () {
+  'use strict';
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+
+  /* ---------------- ألوان ---------------- */
+  function h2r(hex) {
+    var h = String(hex || '#000').trim().replace('#', '');
+    if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join('');
+    if (!/^[0-9a-fA-F]{6}$/.test(h)) h = '000000';
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+  function r2h(r, g, b) {
+    var t = function (v) { return clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0'); };
+    return '#' + t(r) + t(g) + t(b);
+  }
+  function rgb2hsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b);
+    var h = 0, s = 0, l = (max + min) / 2;
+    if (max !== min) {
+      var d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+      else if (max === g) h = (b - r) / d + 2;
+      else h = (r - g) / d + 4;
+      h *= 60;
+    }
+    return [h, s, l];
+  }
+  function hsl2rgb(h, s, l) {
+    h = ((h % 360) + 360) % 360;
+    var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+    var r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; }
+    else if (h < 120) { r = x; g = c; }
+    else if (h < 180) { g = c; b = x; }
+    else if (h < 240) { g = x; b = c; }
+    else if (h < 300) { r = x; b = c; }
+    else { r = c; b = x; }
+    return [(r + m) * 255, (g + m) * 255, (b + m) * 255];
+  }
+  function hsl(hex) { var c = h2r(hex); return rgb2hsl(c[0], c[1], c[2]); }
+  function fromHsl(h, s, l) { var c = hsl2rgb(h, clamp(s, 0, 1), clamp(l, 0, 1)); return r2h(c[0], c[1], c[2]); }
+  function lum(hex) {
+    var c = h2r(hex).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function contrast(a, b) {
+    var l1 = lum(a), l2 = lum(b);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+  function mix(a, b, t) {
+    var A = h2r(a), B = h2r(b);
+    return r2h(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t);
+  }
+  function setL(hex, l) { var c = hsl(hex); return fromHsl(c[0], c[1], l); }
+  function setS(hex, s) { var c = hsl(hex); return fromHsl(c[0], s, c[2]); }
+  function lighten(hex, amt) { var c = hsl(hex); return fromHsl(c[0], c[1], c[2] + amt); }
+  function darken(hex, amt) { return lighten(hex, -amt); }
+  function rgba(hex, a) { var c = h2r(hex); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+  function on(bg) { return contrast(bg, '#ffffff') >= contrast(bg, '#141414') ? '#ffffff' : '#141414'; }
+  function isDark(hex) { return lum(hex) < 0.38; }
+  /* يقرّب اللون من التباين المطلوب من غير ما يغيّر الهوية */
+  function ensure(fg, bg, min) {
+    min = min || 4.5;
+    var c = fg, dark = lum(bg) > 0.42, i;
+    for (i = 0; i < 26 && contrast(c, bg) < min; i++) c = dark ? darken(c, 0.055) : lighten(c, 0.055);
+    return c;
+  }
+  /* ورقة فاتحة مشدودة لدرجة لون المحل */
+  function paper(base) { var c = hsl(base); return fromHsl(c[0], Math.min(c[1], 0.09), 0.972); }
+  /* حبر غامق مشدود لنفس الدرجة */
+  function ink(base) { var c = hsl(base); return fromHsl(c[0], Math.min(c[1], 0.24), 0.085); }
+
+  /* ---------------- نصوص ---------------- */
+  function setFont(ctx, o) {
+    var size = o.s || o.size;
+    ctx.font = (o.w || 400) + ' ' + size + 'px "' + o.f + '", "Cairo", sans-serif';
+  }
+  function mw(ctx, t) { return ctx.measureText(t).width; }
+
+  /* أرقام + رمز (٪، ج.م، جنيه...) لازم يفضلوا وحدة واحدة جوه النص العربي.
+     بنحط علامة LRM حواليهم عشان ترتيب البيدي ما يقلبهمش. */
+  var NUMUNIT = /([\d\u0660-\u0669][\d\u0660-\u0669.,:\/\-]*(?:\s?(?:%|\u066A|ج\.م\.?|جم|جنيه|ريال|د\.ك|EGP))?)/g;
+  function bidi(t) {
+    return String(t == null ? '' : t).replace(NUMUNIT, '\u200E$1\u200E');
+  }
+
+  function wrap(ctx, text, maxW) {
+    var words = String(text || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+    if (!words.length) return [];
+    var lines = [], cur = words[0], i, t;
+    for (i = 1; i < words.length; i++) {
+      t = cur + ' ' + words[i];
+      if (mw(ctx, t) <= maxW) cur = t; else { lines.push(cur); cur = words[i]; }
+    }
+    lines.push(cur);
+    return lines;
+  }
+
+  function fit(ctx, text, o) {
+    var size = o.size, min = o.min || Math.round(o.size * 0.55), ls = null, s;
+    var res = null;
+    for (s = size; s >= min; s -= 2) {
+      setFont(ctx, { f: o.f, w: o.w, s: s });
+      ls = wrap(ctx, text, o.maxW);
+      if (ls.length <= o.maxLines) { res = { size: s, lines: ls }; break; }
+    }
+    if (!res) {
+      setFont(ctx, { f: o.f, w: o.w, s: min });
+      ls = wrap(ctx, text, o.maxW);
+      if (ls.length > o.maxLines) ls = ls.slice(0, o.maxLines);
+      res = { size: min, lines: ls };
+    }
+    /* توازن السطور: نضيّق العرض لأقل عرض بيدي نفس عدد السطور */
+    if (o.balance && res.lines.length > 1) {
+      var keep = res.lines;
+      for (var w2 = o.maxW - 6; w2 > o.maxW * 0.42; w2 -= 6) {
+        var t2 = wrap(ctx, text, w2);
+        if (t2.length > res.lines.length) break;
+        keep = t2;
+      }
+      res.lines = keep;
+    }
+    return res;
+  }
+
+  /* ارتفاع الحبر الحقيقي (مش صندوق الخط) عشان التوسيط يطلع مظبوط */
+  function blockMetrics(ctx, lines, lh) {
+    var a = ctx.measureText(lines[0]).actualBoundingBoxAscent || 0;
+    var d = ctx.measureText(lines[lines.length - 1]).actualBoundingBoxDescent || 0;
+    return { inkH: (lines.length - 1) * lh + a + d, asc: a, desc: d };
+  }
+
+  /* سطر واحد — vAlign بيتعامل مع الحبر مش الصندوق */
+  function text(ctx, o) {
+    setFont(ctx, o);
+    ctx.fillStyle = o.color || '#000';
+    ctx.textAlign = o.align || 'right';
+    ctx.direction = 'rtl';
+    var tt = bidi(o.t);
+    var m = ctx.measureText(tt), a = m.actualBoundingBoxAscent || 0, d = m.actualBoundingBoxDescent || 0;
+    var base;
+    if (o.vAlign === 'middle') base = o.y + (a - d) / 2;
+    else if (o.vAlign === 'bottom') base = o.y - d;
+    else if (o.vAlign === 'top') base = o.y + a;
+    else base = o.y;
+    if (o.alpha != null) { ctx.save(); ctx.globalAlpha = o.alpha; }
+    ctx.fillText(tt, o.x, base);
+    if (o.alpha != null) ctx.restore();
+    return { w: m.width, a: a, d: d, base: base, size: o.s };
+  }
+
+  /* فقرة متعددة السطور مع تصغير تلقائي */
+  function para(ctx, o) {
+    var r = fit(ctx, bidi(o.t), {
+      maxW: o.maxW, maxLines: o.maxLines || 3, size: o.size,
+      min: o.min, w: o.w, f: o.f, balance: o.balance
+    });
+    if (!r.lines.length) return { size: r.size, lines: [], h: 0 };
+    setFont(ctx, { f: o.f, w: o.w, s: r.size });
+    ctx.fillStyle = o.color;
+    ctx.textAlign = o.align || 'right';
+    ctx.direction = 'rtl';
+    var lh = Math.round(r.size * (o.lh || 1.5));
+    var bm = blockMetrics(ctx, r.lines, lh);
+    var base;
+    if (o.vAlign === 'middle') base = o.y - bm.inkH / 2 + bm.asc;
+    else if (o.vAlign === 'bottom') base = o.y - bm.inkH + bm.asc;
+    else base = o.y + bm.asc;
+    if (o.alpha != null) { ctx.save(); ctx.globalAlpha = o.alpha; }
+    if (o.wordGap) {
+      var gap = Math.round(r.size * o.wordGap);
+      for (var k = 0; k < r.lines.length; k++) {
+        drawWordsLine(ctx, r.lines[k], o.x, base + k * lh, gap, o.align || 'right');
+      }
+    } else {
+      for (var i = 0; i < r.lines.length; i++) ctx.fillText(r.lines[i], o.x, base + i * lh);
+    }
+    if (o.alpha != null) ctx.restore();
+    return { size: r.size, lines: r.lines, h: bm.inkH, lh: lh, top: base - bm.asc };
+  }
+
+  /* رقم كبير + وحدة (% أو ج.م) متسطّبة بصريًا على نفس السطر */
+  function numUnit(ctx, o) {
+    ctx.save();
+    ctx.textAlign = 'left'; ctx.direction = 'rtl';
+    setFont(ctx, { f: o.f, w: o.w, s: o.size });
+    var nm = ctx.measureText(o.num);
+    var nR = nm.actualBoundingBoxRight || 0, nL = nm.actualBoundingBoxLeft || 0;
+    var nW = nR + nL;
+    var asc = nm.actualBoundingBoxAscent || 0, desc = nm.actualBoundingBoxDescent || 0;
+    var base = o.cy + (asc - desc) / 2;
+    var gap = o.gap == null ? 0 : o.gap;
+    var uR = 0, uW = 0;
+    if (o.unit) {
+      setFont(ctx, { f: o.f, w: o.w, s: o.unitSize });
+      var um = ctx.measureText(o.unit);
+      uR = um.actualBoundingBoxRight || 0;
+      uW = uR + (um.actualBoundingBoxLeft || 0);
+    }
+    var xR = o.x;
+    if (o.center) xR = o.x + (nW + (o.unit ? gap + uW : 0)) / 2;
+    setFont(ctx, { f: o.f, w: o.w, s: o.size });
+    ctx.fillStyle = o.color;
+    ctx.fillText(o.num, xR - nR, base);
+    var out = { w: nW, base: base };
+    if (o.unit) {
+      setFont(ctx, { f: o.f, w: o.w, s: o.unitSize });
+      ctx.fillStyle = o.unitColor || o.color;
+      ctx.fillText(o.unit, xR - nW - gap - uR, base);
+      out.w = nW + gap + uW;
+    }
+    ctx.restore();
+    return out;
+  }
+
+  /* توزيع الكلمات بإيدينا — خطوط العرض العربي (زي الرقعة) بتحط مسافة كلمة واسعة
+     أوي على المقاسات الكبيرة، فبنثبت الإيقاع بنفسنا */
+  function drawWordsLine(ctx, line, x, base, gap, align) {
+    var ws = line.split(' ').filter(Boolean), i, w = [], tot = 0;
+    if (!ws.length) return;
+    for (i = 0; i < ws.length; i++) { w.push(ctx.measureText(ws[i]).width); tot += w[i]; }
+    tot += gap * (ws.length - 1);
+    var cursor = align === 'center' ? x + tot / 2 : (align === 'left' ? x + tot : x);
+    ctx.textAlign = 'right';
+    for (i = 0; i < ws.length; i++) {
+      ctx.fillText(ws[i], cursor, base);
+      cursor -= (w[i] + gap);
+    }
+  }
+
+  /* ---------------- أشكال ---------------- */
+  function rrPath(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function archPath(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2);
+    ctx.beginPath();
+    ctx.moveTo(x, y + h);
+    ctx.lineTo(x, y + r);
+    ctx.arcTo(x, y, x + r, y, r);
+    ctx.lineTo(x + w - r, y);
+    ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h);
+    ctx.closePath();
+  }
+  function star8(ctx, cx, cy, R, r) {
+    ctx.beginPath();
+    for (var i = 0; i < 16; i++) {
+      var ang = Math.PI * 2 * i / 16 - Math.PI / 2;
+      var rad = (i % 2 === 0) ? R : R * r;
+      var px = cx + Math.cos(ang) * rad, py = cy + Math.sin(ang) * rad;
+      if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+    }
+    ctx.closePath();
+  }
+  function sparkle(ctx, cx, cy, R, r) {
+    ctx.beginPath();
+    for (var i = 0; i < 8; i++) {
+      var ang = Math.PI * 2 * i / 8 - Math.PI / 2;
+      var rad = (i % 2 === 0) ? R : R * r;
+      var px = cx + Math.cos(ang) * rad, py = cy + Math.sin(ang) * rad;
+      if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+    }
+    ctx.closePath();
+  }
+  function dot(ctx, cx, cy, r, color) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); }
+
+  /* خلفية نجوم/زخرفة إسلامية خفيفة */
+  function starLattice(ctx, W, H, color, alpha, step) {
+    step = step || 150;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color; ctx.lineWidth = 1.6; ctx.fillStyle = color;
+    for (var y = -step / 2; y < H + step; y += step) {
+      for (var x = -step / 2; x < W + step; x += step) {
+        var ox = (Math.round(y / step) % 2) ? step / 2 : 0;
+        star8(ctx, x + ox, y, step * 0.30, 0.42); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x + ox + step / 2, y, 3, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  /* شريط (رِبن) بأطراف مقصوصة — جهاز إعلاني مصري كلاسيكي */
+  function ribbon(ctx, x, y, w, h, color, notch) {
+    notch = notch == null ? h * 0.34 : notch;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + w, y);
+    ctx.lineTo(x + w - notch, y + h / 2);
+    ctx.lineTo(x + w, y + h);
+    ctx.lineTo(x, y + h);
+    ctx.lineTo(x + notch, y + h / 2);
+    ctx.closePath();
+    ctx.fillStyle = color; ctx.fill();
+  }
+  /* نجمة أشعة خلف الرقم */
+  function burst(ctx, cx, cy, R, points, color, alpha, ratio) {
+    points = points || 16; ratio = ratio || 0.74;
+    ctx.save();
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (var i = 0; i < points * 2; i++) {
+      var a = Math.PI * 2 * i / (points * 2) - Math.PI / 2;
+      var rad = (i % 2 === 0) ? R : R * ratio;
+      var px = cx + Math.cos(a) * rad, py = cy + Math.sin(a) * rad;
+      if (i) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+    }
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  /* ---------------- هوية المحل ---------------- */
+  function firstLetter(name) {
+    var s = String(name || '').replace(/[\s\u200f\u200e]+/g, ' ').trim();
+    if (!s) return '؟';
+    var w = s.split(' ')[0];
+    if (/^ال./.test(w) && w.length > 3) w = w.slice(2);
+    return w.charAt(0);
+  }
+
+  function logoBox(ctx, D, o) {
+    /* بيرجع عرض العنصر اللي اترسم */
+    var s = o.size, x = o.x, y = o.y, align = o.align || 'right';
+    if (D.logo) {
+      var img = D.logo;
+      var ratio = img.width / img.height;
+      var w = s, h = s;
+      if (ratio > 1) h = s / ratio; else w = s * ratio;
+      var lx = align === 'right' ? x - s + (s - w) / 2 : (align === 'left' ? x + (s - w) / 2 : x - w / 2);
+      var ly = y + (s - h) / 2;
+      ctx.drawImage(img, lx, ly, w, h);
+      return s;
+    }
+    /* مونوجرام بديل */
+    var ch = firstLetter(D.shop);
+    var r = s * 0.26;
+    var bx = align === 'right' ? x - s : (align === 'left' ? x : x - s / 2);
+    ctx.save();
+    rrPath(ctx, bx, y, s, s, r);
+    ctx.fillStyle = o.monoFill || o.color;
+    ctx.fill();
+    if (o.monoStroke) { ctx.strokeStyle = o.monoStroke; ctx.lineWidth = 1.6; ctx.stroke(); }
+    ctx.fillStyle = o.monoInk || o.color2 || '#fff';
+    ctx.textAlign = 'center'; ctx.direction = 'rtl';
+    setFont(ctx, { f: 'Lalezar', w: 400, s: s * 0.62 });
+    var m = ctx.measureText(ch);
+    var a = m.actualBoundingBoxAscent || 0, d = m.actualBoundingBoxDescent || 0;
+    ctx.fillText(ch, bx + s / 2, y + s / 2 + (a - d) / 2 - s * 0.02);
+    ctx.restore();
+    return s;
+  }
+
+  /* لوكاب: لوجو + اسم المحل جنبه */
+  function identity(ctx, D, o) {
+    var size = o.size || 84, gap = o.gap || 26, align = o.align || 'right';
+    var nameSize = o.nameSize || Math.round(size * 0.46);
+    setFont(ctx, { f: 'Cairo', w: 800, s: nameSize });
+    var nm = mw(ctx, D.shop || '');
+    var total = size + gap + nm;
+    var L = align === 'right' ? o.x - total : (align === 'left' ? o.x : o.x - total / 2);
+    logoBox(ctx, D, {
+      x: L, y: o.y, size: size, align: 'left', color: o.color, color2: o.color2,
+      monoFill: o.monoFill, monoInk: o.monoInk
+    });
+    text(ctx, {
+      t: D.shop || '', x: L + size + gap + nm / 2, y: o.y + size / 2, vAlign: 'middle',
+      size: nameSize, w: 800, f: 'Cairo', color: o.color, align: 'center'
+    });
+    return { h: size, w: total, left: L };
+  }
+
+  /* شريط "اتعمل بـ" */
+  function strip(ctx, S, D, o) {
+    if (!D.strip) return;
+    var h = S.stripH, y = S.H - h;
+    ctx.save();
+    ctx.fillStyle = o.bg;
+    ctx.fillRect(0, y, S.W, h);
+    var label = (D.stripText || '').trim() || 'اتعمل بـ Qamar Art Work';
+    var size = 21;
+    setFont(ctx, { f: 'Cairo', w: 500, s: size });
+    ctx.fillStyle = o.color;
+    ctx.textAlign = 'center'; ctx.direction = 'rtl';
+    var m = ctx.measureText(label);
+    ctx.fillText(label, S.W / 2, y + h / 2 + ((m.actualBoundingBoxAscent || 0) - (m.actualBoundingBoxDescent || 0)) / 2);
+    ctx.restore();
+  }
+
+  /* أرقام عربية-هندية */
+  function numeric(str, mode) {
+    var s = String(str == null ? '' : str);
+    if (mode === 'latin') {
+      return s.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function (c) {
+        var k = c.charCodeAt(0);
+        return String(k >= 0x06F0 ? k - 0x06F0 : k - 0x0660);
+      }).replace(/\u066A/g, '%');
+    }
+    if (mode !== 'ar') return s;
+    var map = { '0': '٠', '1': '١', '2': '٢', '3': '٣', '4': '٤', '5': '٥', '6': '٦', '7': '٧', '8': '٨', '9': '٩', '%': '٪' };
+    return s.replace(/[0-9%]/g, function (c) { return map[c]; });
+  }
+
+  /* خط منقّط بين الاسم والسعر (من اليمين للشمال) */
+  function leader(ctx, x1, x2, y, color, r, gap) {
+    var step = (r * 2) + (gap == null ? 10 : gap);
+    for (var x = x1; x > x2; x -= step) dot(ctx, x, y, r, color);
+  }
+
+  /* إطار صورة: بيغطي المساحة ويقص الزيادة، ولو مفيش صورة بيرسم إطار فاضي */
+  function photoFrame(ctx, img, x, y, w, h, o) {
+    o = o || {};
+    var r = o.radius == null ? Math.round(Math.min(w, h) * 0.05) : o.radius;
+    ctx.save();
+    rrPath(ctx, x, y, w, h, r);
+    ctx.clip();
+    if (img && img.width) {
+      var ir = img.width / img.height, fr = w / h, sw, sh, sx, sy;
+      if (ir > fr) { sh = img.height; sw = sh * fr; sx = (img.width - sw) / 2; sy = 0; }
+      else { sw = img.width; sh = sw / fr; sx = 0; sy = (img.height - sh) / 2; }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    } else {
+      ctx.fillStyle = o.bg || 'rgba(0,0,0,0.20)';
+      ctx.fillRect(x, y, w, h);
+      var line = o.line || 'rgba(255,255,255,0.55)';
+      ctx.strokeStyle = line;
+      ctx.lineWidth = Math.max(2, Math.round(Math.min(w, h) * 0.006));
+      var cw = Math.round(Math.min(w, h) * 0.24), ch = Math.round(cw * 0.74);
+      var cx0 = x + w / 2 - cw / 2, cy0 = y + h / 2 - ch / 2 - (o.hint ? h * 0.045 : 0);
+      rrPath(ctx, cx0, cy0, cw, ch, Math.round(ch * 0.16));
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(x + w / 2, cy0 + ch / 2, ch * 0.27, 0, Math.PI * 2); ctx.stroke();
+      if (o.hint) {
+        setFont(ctx, { f: 'Cairo', w: 700, s: Math.max(18, Math.round(Math.min(w, h) * 0.085)) });
+        ctx.fillStyle = line;
+        ctx.textAlign = 'center'; ctx.direction = 'rtl';
+        ctx.fillText(o.hint, x + w / 2, y + h / 2 + ch * 1.15);
+      }
+    }
+    ctx.restore();
+    if (o.stroke) {
+      ctx.save(); rrPath(ctx, x, y, w, h, r);
+      ctx.strokeStyle = o.stroke; ctx.lineWidth = o.strokeW || 3; ctx.stroke(); ctx.restore();
+    }
+  }
+
+  /* بلوك أصناف وأسعار: أقسام + صنف بخط منقّط، بيرجع الارتفاع المستخدم */
+  function menuBlock(ctx, o) {
+    var items = o.items || [], w = o.w, x = o.x, y = o.y;
+    var maxH = o.maxH || 600, digits = o.digits;
+    var color = o.color || '#111', accent = o.accent || color;
+    var sz = o.size || 42, mn = o.min || 22;
+    function hOf(s) {
+      var h = 0;
+      for (var i = 0; i < items.length; i++) {
+        h += items[i].kind === 'section' ? Math.round(s * (items[i].first ? 1.5 : 2.5)) : Math.round(s * 1.95);
+      }
+      return h;
+    }
+    var guard = 0;
+    while (hOf(sz) > maxH && sz > mn && guard++ < 26) sz = Math.max(mn, Math.round(sz * 0.95));
+    var extra = Math.max(0, maxH - hOf(sz));
+    var add = items.length ? Math.min(extra / items.length, sz * 0.5) : 0;
+    var cy = y;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.kind === 'section') {
+        cy += Math.round(sz * (it.first ? 0.15 : 1.15));
+        var sSize = Math.round(sz * 0.84);
+        setFont(ctx, { f: 'Cairo', w: 800, s: sSize });
+        var label = bidi(it.label);
+        var sm = ctx.measureText(label);
+        var asc = sm.actualBoundingBoxAscent || 0, desc = sm.actualBoundingBoxDescent || 0;
+        var sbase = cy + asc;
+        ctx.save();
+        ctx.fillStyle = accent; ctx.textAlign = 'right'; ctx.direction = 'rtl';
+        ctx.fillText(label, x + w, sbase);
+        ctx.fillStyle = rgba(accent, 0.30);
+        var ry = Math.round(sbase + sz * 0.30);
+        ctx.fillRect(x, ry, Math.max(0, w - sm.width - 26), 2);
+        ctx.restore();
+        cy = sbase + desc + Math.round(sz * 0.45) + add;
+      } else {
+        var isz = sz;
+        setFont(ctx, { f: 'Cairo', w: 600, s: isz });
+        var nm = bidi(it.name);
+        var nmW = ctx.measureText(nm).width;
+        var psz = Math.round(isz * 0.96);
+        setFont(ctx, { f: 'Cairo', w: 800, s: psz });
+        var ptxt = bidi(numeric(it.price, digits));
+        var ptW = ctx.measureText(ptxt).width;
+        setFont(ctx, { f: 'Cairo', w: 600, s: isz });
+        var m = ctx.measureText(nm);
+        var a = m.actualBoundingBoxAscent || 0, d = m.actualBoundingBoxDescent || 0;
+        var base = cy + a;
+        ctx.save();
+        ctx.fillStyle = color; ctx.textAlign = 'right'; ctx.direction = 'rtl';
+        ctx.fillText(nm, x + w, base);
+        setFont(ctx, { f: 'Cairo', w: 800, s: psz });
+        ctx.fillStyle = o.priceColor || accent;
+        ctx.textAlign = 'left';
+        ctx.fillText(ptxt, x, base);
+        var lx1 = x + w - nmW - 18, lx2 = x + ptW + 18;
+        if (lx1 > lx2) leader(ctx, lx1, lx2, base - Math.round(isz * 0.24), o.leaderColor || rgba(color, 0.30), Math.max(1.1, isz * 0.042), isz * 0.36);
+        ctx.restore();
+        cy = base + d + Math.round(isz * 0.95) + add;
+      }
+    }
+    return cy - y;
+  }
+
+  /* لوحة الألوان المشتقة */
+  function palette(D) {
+    var P = D.c1 || '#123B2E', A = D.c2 || '#D8A22A';
+    return {
+      P: P, A: A,
+      onP: on(P),
+      onA: on(A),
+      paper: paper(P),
+      ink: ink(P),
+      accentOnPaper: ensure(A, paper(P), 4.6),
+      accentOnP: ensure(A, P, 3.2),
+      A: A
+    };
+  }
+
+  /* تحميل الخطوط قبل أول رسم — canvas مش بيحمّل الخط لوحده */
+  function loadFonts() {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var jobs = [];
+    [400, 500, 600, 700, 800, 900].forEach(function (w) {
+      jobs.push(document.fonts.load(w + ' 40px Cairo', 'خصم على كل المنتجات 50%'));
+    });
+    jobs.push(document.fonts.load('400 40px Lalezar', 'محل'));
+    jobs.push(document.fonts.load('700 40px "Reem Kufi"', 'افتتاح'));
+    jobs.push(document.fonts.load('700 40px "Aref Ruqaa"', 'كل عام وأنتم بخير'));
+    jobs.push(document.fonts.load('700 40px Amiri', 'مبروك المولود'));
+    jobs.push(document.fonts.load('700 40px Tajawal', 'مطلوب'));
+    jobs.push(document.fonts.load('800 40px Tajawal', 'مطلوب'));
+    return Promise.all(jobs).catch(function () { });
+  }
+
+  return {
+    clamp: clamp, h2r: h2r, r2h: r2h, hsl: hsl, fromHsl: fromHsl, lum: lum, contrast: contrast,
+    mix: mix, setL: setL, setS: setS, lighten: lighten, darken: darken, rgba: rgba, on: on,
+    isDark: isDark, ensure: ensure, paper: paper, ink: ink,
+    setFont: setFont, mw: mw, wrap: wrap, fit: fit, text: text, para: para, bidi: bidi,
+    rrPath: rrPath, archPath: archPath, star8: star8, sparkle: sparkle, dot: dot, starLattice: starLattice,
+    identity: identity, logoBox: logoBox, strip: strip, leader: leader, photoFrame: photoFrame, menuBlock: menuBlock, numeric: numeric, palette: palette, firstLetter: firstLetter, loadFonts: loadFonts, numUnit: numUnit, ribbon: ribbon, burst: burst
+  };
+})();
+
+</script>
+<script>
+/* js/art.js */
+/* ============================================================
+   فن كل قالب: أيقونات مرسومة بالمسارات + طبقة زخرفة خاصة بكل قالب
+   كل الأيقونات على شبكة 24×24، خط واحد 2px، أطراف دائرية،
+   ونفس المنطق في كل القوالب عشان يبانوا منتج واحد.
+   ============================================================ */
+window.ART = (function () {
+  /* --- مكتبة الأيقونات: كل أيقونة = مسارات في مربع 24 --- */
+  var ICONS = {
+    fork: ['M7.5 3v5.5a2.2 2.2 0 0 0 4.4 0V3', 'M9.7 10.8V21'],
+    knife: ['M17.5 3c1.4 1.6 2.2 3.6 2.2 5.6 0 1.7-.7 2.9-1.8 3.5V21'],
+    cutlery: ['M7 3v5a2 2 0 0 0 4 0V3', 'M9 10v11', 'M16.5 3c1.6 0 2.5 1.5 2.5 3.2s-.9 3.3-2.5 3.3-2.5-1.6-2.5-3.3S14.9 3 16.5 3z', 'M16.5 9.5V21'],
+    fire: ['M12 3c3.2 3.8 5 5.6 5 9a5 5 0 0 1-10 0c0-2.1 1-3.6 2.4-4.9', 'M12 20.5a2.5 2.5 0 0 0 2.5-2.5c0-1.6-1.3-2.6-2.5-4-1.2 1.4-2.5 2.4-2.5 4A2.5 2.5 0 0 0 12 20.5z'],
+    cup: ['M5 8h11v6.2A4.3 4.3 0 0 1 11.7 18.5H9.3A4.3 4.3 0 0 1 5 14.2V8z', 'M16 9.2h1.9a2.4 2.4 0 0 1 0 4.8H16', 'M4 21h14'],
+    bean: ['M9.4 15.6c-3.2-3-1.2-9.2 3.2-11.4 3.2 3 1.2 9.2-3.2 11.4z', 'M9.4 15.6c3.2-3 5.2-6.4 3.2-11.4'],
+    cake: ['M4 21h16', 'M5 21v-6.5a2.5 2.5 0 0 1 2.5-2.5h9a2.5 2.5 0 0 1 2.5 2.5V21', 'M5 16.5c1.6 0 1.6 1.4 3.5 1.4s1.9-1.4 3.5-1.4 1.6 1.4 3.5 1.4S17.4 16.5 19 16.5', 'M12 12V9.5'],
+    cross: ['M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z'],
+    capsule: ['M7.4 17.6 17.6 7.4a3.1 3.1 0 0 1 4.4 4.4L11.8 22a3.1 3.1 0 0 1-4.4-4.4z', 'M11.5 12.5l3.9 3.9'],
+    wrench: ['M20.6 6.4a4.6 4.6 0 0 1-6 6L7 20H3.6v-3.4l7.6-7.6a4.6 4.6 0 0 1 6-6L14.6 5.6l3.2 3.2 2.8-2.4z'],
+    gear: ['M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2z', 'M12 2.6v2.6', 'M12 18.8v2.6', 'M2.6 12h2.6', 'M18.8 12h2.6', 'M5.4 5.4l1.8 1.8', 'M16.8 16.8l1.8 1.8', 'M18.6 5.4l-1.8 1.8', 'M7.2 16.8l-1.8 1.8'],
+    phone: ['M8 2.6h8a2 2 0 0 1 2 2v14.8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4.6a2 2 0 0 1 2-2z', 'M10.4 18.4h3.2'],
+    signal: ['M12 18.6h.01', 'M8.6 15.2a5 5 0 0 1 6.8 0', 'M5.8 12.2a9 9 0 0 1 12.4 0'],
+    scissors: ['M6.6 6.4l11 11.2', 'M17.4 6.4L6.6 17.6', 'M5 19.4a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z', 'M19 19.4a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z'],
+    ribbon: ['M12 12.4 4.6 19.8a1.4 1.4 0 0 1-2-2L10 10.4z', 'M12 12.4l7.4 7.4a1.4 1.4 0 0 0 2-2L14 10.4z', 'M12 3.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2z'],
+    book: ['M4.4 5.6A2.6 2.6 0 0 1 7 3h12v15H7a2.6 2.6 0 0 0-2.6 2.6z', 'M4.4 20.6A2.6 2.6 0 0 1 7 18h12v3H7'],
+    pencil: ['M4 20l1-4L16 5l3 3L8 19l-4 1z', 'M14 7l3 3'],
+    ruler: ['M3.4 8.2h17.2v7.6H3.4z', 'M7.4 8.2v3.4', 'M11.4 8.2v4.4', 'M15.4 8.2v3.4', 'M19.4 8.2v4.4'],
+    crescent: ['M15.6 3.6a8.6 8.6 0 1 0 0 16.8 7 7 0 0 1 0-16.8z'],
+    lantern: ['M12 2.4v3', 'M9 5.4h6', 'M8 8.4h8l-1.1 8.4H9.1z', 'M12 16.8v2.4', 'M9.6 21.6h4.8', 'M12 11.4v2.6'],
+    truck: ['M2.4 6.6h10.8v9H2.4z', 'M13.2 9.8h4l3.2 3.2v2.6h-7.2z', 'M6 19.4a2 2 0 1 0 0-4 2 2 0 0 0 0 4z', 'M17 19.4a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],
+    clock: ['M12 3.4a8.6 8.6 0 1 0 0 17.2 8.6 8.6 0 0 0 0-17.2z', 'M12 7.6V12l3.2 2'],
+    pin: ['M12 21.4s6.2-5.6 6.2-10.2a6.2 6.2 0 1 0-12.4 0C5.8 15.8 12 21.4 12 21.4z', 'M12 13.4a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z'],
+    tag: ['M4 4h7l9 9-7 7-9-9z', 'M7.8 7.8h.01'],
+    gift: ['M3.6 8.6h16.8V12H3.6z', 'M5.2 12v8.4h13.6V12', 'M12 8.6v11.8', 'M12 8.6S10.4 3 8 3.6s.4 5 4 5z', 'M12 8.6S13.6 3 16 3.6s-.4 5-4 5z'],
+    cart: ['M3 4.4h2.6l2.3 10.4h9.8', 'M6.4 8.2h14l-1.8 6.6H7.6', 'M9.4 19.4a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2z', 'M17.4 19.4a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2z'],
+    coin: ['M12 3.4a8.6 8.6 0 1 0 0 17.2 8.6 8.6 0 0 0 0-17.2z', 'M14.6 9.2c-.6-.9-1.6-1.3-2.6-1.3-1.5 0-2.6.8-2.6 2s1.1 1.8 2.6 2.1c1.5.3 2.6.9 2.6 2.1s-1.1 2-2.6 2c-1.1 0-2.1-.5-2.6-1.4', 'M12 6.2v11.6'],
+    whatsapp: ['M12 3.4a8.6 8.6 0 0 0-7.3 13.1L3.4 20.6l4.2-1.2A8.6 8.6 0 1 0 12 3.4z', 'M8.8 9.2c.4 2.6 2.2 4.4 4.8 4.8l1.4-1.4-1.8-.9-.9.9c-.9-.5-1.4-1-1.8-1.8l.9-.9-.9-1.8z'],
+    check: ['M4.6 12.6l4.8 4.8 10-10.4'],
+    spark: ['M12 3v4.4', 'M12 16.6V21', 'M3 12h4.4', 'M16.6 12H21', 'M6 6l2.6 2.6', 'M15.4 15.4L18 18', 'M18 6l-2.6 2.6', 'M8.6 15.4L6 18'],
+    moon: ['M14.4 3.6a7.6 7.6 0 1 0 2.4 14.8 8.6 8.6 0 0 1-2.4-14.8z'],
+    star: ['M12 3.2l2.6 5.6 6 .8-4.4 4.3 1.1 6.1L12 17.2l-5.3 2.8 1.1-6.1L3.4 9.6l6-.8z'],
+    shirt: ['M8.4 3.2L12 5.2l3.6-2L20 7l-2.8 2.8V21H6.8V9.8L4 7z'],
+    scooter: ['M5 17.4a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2z', 'M18.4 17.4a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2z', 'M5 14.8h6.6l3-7.4H18', 'M14.6 7.4h3.2'],
+    megaphone: ['M3.4 10.4v3.4l12 5.6V4.8z', 'M6.6 14.4v4.4h3.4', 'M18.4 8.6a4 4 0 0 1 0 6.8'],
+    flame: ['M12 3c3.2 3.8 5 5.6 5 9a5 5 0 0 1-10 0c0-2.1 1-3.6 2.4-4.9'],
+    percent: ['M6.4 17.6L17.6 6.4', 'M8 9.2a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8z', 'M16 19.6a2.4 2.4 0 1 0 0-4.8 2.4 2.4 0 0 0 0 4.8z']
+  };
+
+  function icon(ctx, name, cx, cy, size, color, o) {
+    var paths = ICONS[name];
+    if (!paths) return;
+    o = o || {};
+    var k = size / 24, sw = (o.sw == null ? 2 : o.sw);
+    ctx.save();
+    ctx.translate(cx - size / 2, cy - size / 2);
+    ctx.scale(k, k);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = sw;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.fillStyle = color;
+    for (var i = 0; i < paths.length; i++) {
+      var p = new Path2D(paths[i]);
+      if (o.fill) { ctx.fill(p); }
+      if (!o.fill || o.both) { ctx.stroke(p); }
+    }
+    ctx.restore();
+  }
+
+  /* شريط أيقونات: بيقول نوع المحل في سطر واحد */
+  function row(ctx, names, x, y, size, gap, color, o) {
+    var total = names.length * size + (names.length - 1) * gap;
+    var sx = x - total / 2;
+    for (var i = 0; i < names.length; i++) {
+      icon(ctx, names[i], sx + size / 2 + i * (size + gap), y, size, color, o);
+    }
+    return total;
+  }
+
+  /* ---------------- طبقات زخرفة (كل قالب له واحدة) ---------------- */
+  function stripes(ctx, x, y, w, h, color, alpha, gap, slant) {
+    ctx.save();
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.strokeStyle = color; ctx.lineWidth = Math.max(2, gap * 0.34);
+    slant = slant || gap * 0.9;
+    for (var sx = -h; sx < w + h; sx += gap) {
+      ctx.beginPath();
+      ctx.moveTo(x + sx, y + h);
+      ctx.lineTo(x + sx + h * 0.55 + slant, y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function dotsGrid(ctx, x, y, w, h, color, alpha, gap, r) {
+    ctx.save();
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.fillStyle = color;
+    gap = gap || 22; r = r || 2.4;
+    for (var yy = y; yy <= y + h; yy += gap) {
+      for (var xx = x; xx <= x + w; xx += gap) {
+        ctx.beginPath(); ctx.arc(xx, yy, r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+  function corners(ctx, x, y, w, h, color, len, sw) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.lineWidth = sw || 3; ctx.lineCap = 'round';
+    var pts = [[x, y, 1, 1], [x + w, y, -1, 1], [x, y + h, 1, -1], [x + w, y + h, -1, -1]];
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      ctx.beginPath();
+      ctx.moveTo(p[0] + p[2] * len, p[1]);
+      ctx.lineTo(p[0], p[1]);
+      ctx.lineTo(p[0], p[1] + p[3] * len);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function confetti(ctx, x, y, w, h, colors, seed) {
+    var r = seed || 7;
+    function rnd() { r = (r * 9301 + 49297) % 233280; return r / 233280; }
+    ctx.save();
+    for (var i = 0; i < 26; i++) {
+      var cx = x + rnd() * w, cy = y + rnd() * h, c = colors[i % colors.length];
+      ctx.fillStyle = c;
+      if (i % 3 === 0) {
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(rnd() * 3);
+        ctx.fillRect(-5, -2.5, 10, 5); ctx.restore();
+      } else if (i % 3 === 1) {
+        ctx.beginPath(); ctx.arc(cx, cy, 3.2, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.beginPath(); ctx.moveTo(cx, cy - 4); ctx.lineTo(cx + 4, cy + 3); ctx.lineTo(cx - 4, cy + 3);
+        ctx.closePath(); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+  function dashedPath(ctx, pts, color, sw, dash) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.lineWidth = sw || 4; ctx.setLineDash(dash || [14, 12]); ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      ctx.quadraticCurveTo(a[0], a[1], mx, my);
+    }
+    ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
+    ctx.stroke();
+    ctx.restore();
+  }
+  function hatch(ctx, x, y, w, h, color, alpha, gap) {
+    ctx.save();
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.strokeStyle = color; ctx.lineWidth = 2;
+    gap = gap || 12;
+    for (var sx = x - h; sx < x + w; sx += gap) {
+      ctx.beginPath(); ctx.moveTo(sx, y + h); ctx.lineTo(sx + h, y); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function grid(ctx, x, y, w, h, color, alpha, gap) {
+    ctx.save();
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.strokeStyle = color; ctx.lineWidth = 1.4;
+    gap = gap || 40;
+    for (var xx = x; xx <= x + w; xx += gap) { ctx.beginPath(); ctx.moveTo(xx, y); ctx.lineTo(xx, y + h); ctx.stroke(); }
+    for (var yy = y; yy <= y + h; yy += gap) { ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke(); }
+    ctx.restore();
+  }
+  function arabesque(ctx, cx, cy, r, color, sw) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.lineWidth = sw || 3; ctx.lineCap = 'round';
+    for (var i = 0; i < 4; i++) {
+      var a = i * Math.PI / 2;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * r * 0.62, cy + Math.sin(a) * r * 0.62, r * 0.42,
+        a + Math.PI * 0.75, a + Math.PI * 1.75);
+      ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(cx, cy, r * 0.16, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+  function waves(ctx, x, y, w, color, alpha, amp, step) {
+    ctx.save();
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    amp = amp || 10; step = step || 34;
+    for (var xx = x; xx < x + w; xx += step * 2) {
+      ctx.beginPath();
+      ctx.moveTo(xx, y);
+      ctx.quadraticCurveTo(xx + step * 0.5, y - amp, xx + step, y);
+      ctx.quadraticCurveTo(xx + step * 1.5, y + amp, xx + step * 2, y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* قاموس مفردات كل قالب: أيقونات النوع + الزخرفة */
+  var VOCAB = {
+    offer: { icons: ['tag', 'percent', 'cart'], orn: 'stripes' },
+    occasion: { icons: ['crescent', 'star', 'lantern'], orn: 'arabesque' },
+    baby: { icons: ['moon', 'star', 'spark'], orn: 'dotsGrid' },
+    opening: { icons: ['scissors', 'ribbon', 'spark'], orn: 'confetti' },
+    delivery: { icons: ['scooter', 'clock', 'pin'], orn: 'dashedPath' },
+    jobs: { icons: ['phone', 'clock', 'megaphone'], orn: 'hatch' },
+    menu: { icons: ['cutlery', 'fire', 'cup'], orn: 'none' },
+    pricelist: { icons: ['cart', 'tag', 'coin'], orn: 'grid' },
+    sign: { icons: ['clock', 'pin', 'phone'], orn: 'waves' },
+    rollup: { icons: ['check', 'truck', 'gift'], orn: 'corners' },
+    ramadan: { icons: ['lantern', 'crescent', 'star'], orn: 'arabesque' },
+    adha: { icons: ['star', 'tag', 'spark'], orn: 'corners' },
+    school: { icons: ['pencil', 'ruler', 'book'], orn: 'none' }
+  };
+
+  return {
+    icon: icon, row: row, ICONS: ICONS, VOCAB: VOCAB,
+    stripes: stripes, dotsGrid: dotsGrid, corners: corners, confetti: confetti,
+    dashedPath: dashedPath, hatch: hatch, grid: grid, arabesque: arabesque, waves: waves
+  };
+})();
+
+</script>
+<script>
+/* js/templates.js */
+/* ============================================================
+   القوالب الستة
+   كل قالب نظام تصميم لوحده: تركيب، خط، مسافات، وطريقة عرض مختلفة
+   ============================================================ */
+window.TPL = (function () {
+  var E = window.Eng;
+
+  function surface(W, H, stripOn, mf) {
+    return { W: W, H: H, m: Math.round(W * (mf || 0.0815)), stripH: stripOn ? 62 : 0, story: H > 1600 };
+  }
+  function lines(t) {
+    return String(t || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function mid(a, b) { return a + (b - a) / 2; }
+
+  /* تحويل خانة المنيو لصفوف: سطر فيه شرطة ورقم = صنف وسعر، غير كده = عنوان قسم */
+  function parseMenu(txt) {
+    var out = [], firstSec = true;
+    lines(txt).forEach(function (l) {
+      var mm = l.split(/\s*[-\u2013\u2014]\s*/);
+      if (mm.length >= 2 && /[\d\u0660-\u0669]/.test(mm[mm.length - 1])) {
+        var price = mm.pop();
+        out.push({ kind: 'item', name: mm.join(' - ').trim(), price: price.trim() });
+      } else {
+        out.push({ kind: 'section', label: l, first: firstSec });
+        firstSec = false;
+      }
+    });
+    return out;
+  }
+
+  /* ================= 1. عرض وخصم ================= */
+  function drawOffer(ctx, S, D) {
+    var W = S.W, H = S.H, m = S.m;
+    var P = E.palette(D), c1 = P.P, A = P.A;
+    var bandH = Math.round(H * (S.story ? 0.80 : 0.755));
+    var paperTop = bandH, paperBot = H - S.stripH;
+
+    ctx.fillStyle = c1; ctx.fillRect(0, 0, W, H);
+    ART.stripes(ctx, 0, 0, W, paperTop, P.A, 0.085, Math.round(W * 0.05));
+
+    ctx.fillStyle = P.paper; ctx.fillRect(0, paperTop, W, H - paperTop);
+    ctx.fillStyle = A; ctx.fillRect(0, paperTop - 12, W, 12);
+
+    E.identity(ctx, D, {
+      x: W - m, y: Math.round(m * 0.78), size: 72, align: 'right',
+      color: P.onP, color2: A, monoFill: E.rgba(P.onP, 0.18), monoInk: P.onP,
+      monoStroke: E.rgba(P.onP, 0.5), nameSize: 33
+    });
+
+    var num = E.numeric(String(D.extra || '').replace(/[^\d\u0660-\u0669.,]/g, '').trim(), D.digits);
+    var cx = W / 2, headlineTop;
+
+    if (num) {
+      E.text(ctx, {
+        t: 'خصم', x: cx, y: Math.round(bandH * 0.185), vAlign: 'top', size: 46, w: 800,
+        f: 'Cairo', color: P.onP, align: 'center'
+      });
+      var cy = Math.round(bandH * 0.505), R = Math.round(W * 0.238);
+      E.burst(ctx, cx, cy, R * 1.085, 26, E.rgba(A, 0.62), 1, 0.88);
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = A; ctx.fill();
+      E.numUnit(ctx, {
+        num: num, unit: E.numeric('%', D.digits), x: cx + 0, cy: cy,
+        size: 258, unitSize: 92, w: 900, f: 'Cairo', color: P.onA, unitColor: P.onA, gap: 4, center: true
+      });
+      headlineTop = Math.round(bandH * 0.795);
+    } else {
+      E.text(ctx, {
+        t: 'عرض خاص', x: cx, y: Math.round(bandH * 0.19), vAlign: 'top', size: 36, w: 800,
+        f: 'Cairo', color: E.rgba(P.onP, 0.8), align: 'center'
+      });
+      headlineTop = Math.round(bandH * 0.32);
+    }
+
+    E.para(ctx, {
+      t: D.headline || '', x: cx, y: headlineTop, maxW: W - 2 * m, size: num ? 74 : 118,
+      min: 44, maxLines: 1, lh: 1.24, w: 900, f: 'Cairo', color: P.onP, align: 'center',
+      vAlign: 'top', balance: true
+    });
+
+    if (D.sub) {
+      E.text(ctx, {
+        t: D.sub, x: cx, y: Math.round(bandH * 0.965), vAlign: 'bottom', size: 32, w: 600,
+        f: 'Cairo', color: E.rgba(P.onP, 0.72), align: 'center'
+      });
+    }
+
+    var blockH = 152;
+    var y0 = mid(paperTop, paperBot) - blockH / 2;
+    var pillH = 104, pillY = y0 + 32, pillCy = pillY + pillH / 2;
+    var pillLeft = W - m;
+
+    if (D.phone) {
+      var ph = E.numeric(D.phone, D.digits);
+      E.text(ctx, {
+        t: 'اطلب دلوقتي', x: W - m, y: y0, vAlign: 'top', size: 21, w: 700, f: 'Cairo',
+        color: E.rgba(P.ink, 0.45), align: 'right'
+      });
+      E.setFont(ctx, { f: 'Cairo', w: 900, s: 46 });
+      var pw = Math.min(E.mw(ctx, ph) + 92, W * 0.54);
+      pillLeft = W - m - pw;
+      E.rrPath(ctx, pillLeft, pillY, pw, pillH, pillH / 2);
+      ctx.fillStyle = A; ctx.fill();
+      E.text(ctx, {
+        t: ph, x: pillLeft + pw / 2, y: pillCy, vAlign: 'middle', size: 46, w: 900, f: 'Cairo',
+        color: P.onA, align: 'center'
+      });
+    }
+
+    if (D.address) {
+      var ax = Math.round(Math.min(W * 0.47, pillLeft - 72));
+      E.text(ctx, {
+        t: 'العنوان', x: ax, y: y0, vAlign: 'top', size: 21, w: 700, f: 'Cairo',
+        color: E.rgba(P.ink, 0.45), align: 'right'
+      });
+      E.para(ctx, {
+        t: D.address, x: ax, y: pillCy + 4, maxW: ax - m, size: 29, min: 22, maxLines: 2,
+        lh: 1.5, w: 600, f: 'Cairo', color: E.rgba(P.ink, 0.8), align: 'right', vAlign: 'middle'
+      });
+    }
+
+    ART.row(ctx, ['tag', 'percent', 'cart'], m + Math.round(W * 0.085), Math.round(H * 0.052), Math.round(H * 0.030), Math.round(H * 0.024), E.ensure(A, c1, 4.2), { sw: 2 });
+    E.strip(ctx, S, D, { bg: E.mix(P.paper, P.ink, 0.055), color: E.rgba(P.ink, 0.5) });
+  }
+
+  /* ================= 2. عيد ومناسبة ================= */
+  function drawOccasion(ctx, S, D) {
+    var W = S.W, H = S.H, m = S.m;
+    var P = E.palette(D);
+    var bg = E.ink(P.P), fg = E.on(bg), gold = E.ensure(P.A, bg, 4.6);
+    var cx = W / 2;
+
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ART.corners(ctx, 80, 80, W - 160, H - 160, E.rgba(P.A, 0.5), 46, 4);
+    E.starLattice(ctx, W, H, gold, 0.10, Math.round(W / 7));
+
+    ctx.save();
+    ctx.strokeStyle = E.rgba(gold, 0.45); ctx.lineWidth = 1.8;
+    ctx.strokeRect(44, 44, W - 88, H - 88);
+    ctx.strokeStyle = E.rgba(gold, 0.85); ctx.lineWidth = 1;
+    ctx.strokeRect(62, 62, W - 124, H - 124);
+    ctx.restore();
+
+    E.text(ctx, {
+      t: 'بمناسبة', x: cx, y: Math.round(H * 0.105), vAlign: 'top', size: 28, w: 600,
+      f: 'Cairo', color: E.rgba(gold, 0.92), align: 'center'
+    });
+
+    if (D.extra) {
+      E.setFont(ctx, { f: 'Aref Ruqaa', w: 700, s: 66 });
+      var ew = Math.min(E.mw(ctx, D.extra) + 200, W - 2 * m);
+      var ry = Math.round(H * 0.138);
+      E.ribbon(ctx, cx - ew / 2, ry, ew, 118, gold, 24);
+      E.text(ctx, {
+        t: D.extra, x: cx, y: ry + 59, vAlign: 'middle', size: 66, w: 700, f: 'Aref Ruqaa',
+        color: E.on(gold), align: 'center'
+      });
+    }
+
+    var oy = Math.round(H * 0.30);
+    ctx.save();
+    ctx.strokeStyle = E.rgba(gold, 0.7); ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(cx - 210, oy); ctx.lineTo(cx - 38, oy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + 38, oy); ctx.lineTo(cx + 210, oy); ctx.stroke();
+    ctx.fillStyle = gold;
+    E.star8(ctx, cx, oy, 15, 0.44); ctx.fill();
+    ctx.restore();
+
+    E.para(ctx, {
+      t: D.headline || '', x: cx, y: Math.round(H * 0.47), maxW: W - 2 * m - 10, size: 134,
+      min: 60, maxLines: 2, lh: 1.44, w: 700, f: 'Aref Ruqaa', color: fg, align: 'center',
+      vAlign: 'middle', balance: true, wordGap: 0.22
+    });
+
+    if (D.sub) {
+      E.para(ctx, {
+        t: D.sub, x: cx, y: Math.round(H * 0.655), maxW: W - 2 * m - 40, size: 40, min: 28,
+        maxLines: 2, lh: 1.5, w: 700, f: 'Cairo', color: E.rgba(fg, 0.9), align: 'center', vAlign: 'top'
+      });
+    }
+
+    E.text(ctx, {
+      t: D.shop || '', x: cx, y: Math.round(H * 0.79), vAlign: 'top', size: 44, w: 800,
+      f: 'Cairo', color: fg, align: 'center'
+    });
+    if (D.phone) {
+      E.text(ctx, {
+        t: E.numeric(D.phone, D.digits), x: cx, y: Math.round(H * 0.842), vAlign: 'top',
+        size: 50, w: 800, f: 'Cairo', color: gold, align: 'center'
+      });
+    }
+    if (D.address) {
+      E.text(ctx, {
+        t: D.address, x: cx, y: Math.round(H * 0.892), vAlign: 'top', size: 26, w: 500,
+        f: 'Cairo', color: E.rgba(fg, 0.62), align: 'center'
+      });
+    }
+
+  ART.row(ctx, ['crescent', 'star', 'lantern'], W / 2, Math.round(H * 0.598), Math.round(H * 0.028), Math.round(H * 0.024), E.ensure(P.A, P.P, 4.2), { sw: 2 });
+    E.strip(ctx, S, D, { bg: E.lighten(bg, 0.045), color: E.rgba(fg, 0.55) });
+  }
+
+  /* ================= 3. مولود جديد ================= */
+  function drawBaby(ctx, S, D) {
+    var W = S.W, H = S.H, m = S.m;
+    var P = E.palette(D);
+    var h0 = E.hsl(P.P);
+    var bg = E.setL(E.setS(P.P, Math.max(h0[1], 0.46)), E.clamp(h0[2] > 0.52 ? 0.42 : h0[2], 0.30, 0.45));
+    var fg = E.on(bg);
+    var A = E.ensure(P.A, bg, 3.4);
+    var onA = E.on(A);
+    var nameColor = E.ensure(fg, bg, 8);
+    var cx = W / 2;
+    var bandH = Math.round(H * (S.story ? 0.82 : 0.795));
+    var paperTop = bandH, paperBot = H - S.stripH;
+
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ART.dotsGrid(ctx, 0, 0, W, Math.round(H * 0.30), E.on(P.P), 0.16, Math.round(W * 0.055), 3);
+    ctx.save();
+    ctx.fillStyle = E.rgba(fg, 0.085);
+    ctx.beginPath(); ctx.arc(cx, Math.round(H * 0.40), Math.round(W * 0.44), 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.fillStyle = E.rgba(A, 0.75);
+    [[0.12, 0.135, 22], [0.88, 0.125, 26], [0.075, 0.34, 13], [0.925, 0.315, 15],
+      [0.155, 0.60, 12], [0.845, 0.575, 14], [0.09, 0.72, 9], [0.91, 0.70, 10]]
+      .forEach(function (s2) { E.sparkle(ctx, W * s2[0], H * s2[1], s2[2], 0.26); ctx.fill(); });
+    ctx.restore();
+
+    E.identity(ctx, D, {
+      x: W - m, y: Math.round(m * 0.8), size: 64, align: 'right', color: fg,
+      color2: bg, monoFill: fg, monoInk: bg, monoStroke: null, nameSize: 30
+    });
+
+    E.text(ctx, {
+      t: 'بمناسبة قدوم', x: cx, y: Math.round(H * 0.135), vAlign: 'top', size: 30, w: 700,
+      f: 'Cairo', color: E.rgba(fg, 0.82), align: 'center'
+    });
+
+    var name = (D.extra || '').trim();
+    if (name) {
+      E.para(ctx, {
+        t: name, x: cx, y: Math.round(H * 0.375), maxW: W - 2 * m - 20, size: 210, min: 80,
+        maxLines: 1, lh: 1.2, w: 700, f: 'Amiri', color: nameColor, align: 'center', vAlign: 'middle'
+      });
+      ART.row(ctx, ['moon', 'spark', 'star'], cx, Math.round(H * 0.505), Math.round(H * 0.032), Math.round(H * 0.026), E.ensure(A, bg, 4.5), { sw: 2.1 });
+      E.para(ctx, {
+        t: D.headline || '', x: cx, y: Math.round(H * 0.575), maxW: W - 2 * m - 30, size: 52,
+        min: 30, maxLines: 2, lh: 1.3, w: 900, f: 'Cairo', color: fg, align: 'center',
+        vAlign: 'top', balance: true
+      });
+    } else {
+      E.para(ctx, {
+        t: D.headline || '', x: cx, y: Math.round(H * 0.40), maxW: W - 2 * m - 20, size: 118,
+        min: 48, maxLines: 3, lh: 1.28, w: 900, f: 'Cairo', color: fg, align: 'center',
+        vAlign: 'middle', balance: true
+      });
+    }
+
+    if (D.sub) {
+      E.para(ctx, {
+        t: D.sub, x: cx, y: Math.round(H * 0.685), maxW: W - 2 * m - 60, size: 32, min: 22,
+        maxLines: 2, lh: 1.5, w: 600, f: 'Cairo', color: E.rgba(fg, 0.85), align: 'center', vAlign: 'top'
+      });
+    }
+
+    ctx.fillStyle = P.paper; ctx.fillRect(0, paperTop, W, H - paperTop);
+    ctx.fillStyle = bg; ctx.fillRect(0, paperTop - 10, W, 10);
+
+    var blockH = 150;
+    var y0 = mid(paperTop, paperBot) - blockH / 2;
+    var pillH = 100, pillY = y0 + 32, pillCy = pillY + pillH / 2;
+    var pillLeft = W - m;
+
+    if (D.phone) {
+      var ph = E.numeric(D.phone, D.digits);
+      E.text(ctx, {
+        t: 'للاستفسار', x: W - m, y: y0, vAlign: 'top', size: 21, w: 700, f: 'Cairo',
+        color: E.rgba(P.ink, 0.45), align: 'right'
+      });
+      E.setFont(ctx, { f: 'Cairo', w: 900, s: 44 });
+      var pw = Math.min(E.mw(ctx, ph) + 88, W * 0.52);
+      pillLeft = W - m - pw;
+      E.rrPath(ctx, pillLeft, pillY, pw, pillH, pillH / 2);
+      ctx.fillStyle = bg; ctx.fill();
+      E.text(ctx, {
+        t: ph, x: pillLeft + pw / 2, y: pillCy, vAlign: 'middle', size: 44, w: 900, f: 'Cairo',
+        color: fg, align: 'center'
+      });
+    }
+
+    if (D.address) {
+      var ax = Math.round(Math.min(W * 0.47, pillLeft - 72));
+      E.text(ctx, {
+        t: 'العنوان', x: ax, y: y0, vAlign: 'top', size: 21, w: 700, f: 'Cairo',
+        color: E.rgba(P.ink, 0.45), align: 'right'
+      });
+      E.para(ctx, {
+        t: D.address, x: ax, y: pillCy + 4, maxW: ax - m, size: 29, min: 22, maxLines: 2,
+        lh: 1.5, w: 600, f: 'Cairo', color: E.rgba(P.ink, 0.8), align: 'right', vAlign: 'middle'
+      });
+    }
+
+    E.strip(ctx, S, D, { bg: E.mix(P.paper, P.ink, 0.055), color: E.rgba(P.ink, 0.5) });
+  }
+
+  /* ================= 4. افتتاح ================= */
+  function drawOpening(ctx, S, D) {
+    var W = S.W, H = S.H, m = S.m;
+    var P = E.palette(D);
+    var bg = P.P, fg = P.onP, A = P.A, onA = P.onA;
+    var cx = W / 2;
+    var heroY = Math.round(H * (S.story ? 0.215 : 0.225));
+
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ART.confetti(ctx, 0, 0, W, Math.round(H * 0.34), [P.A, E.on(P.P), E.rgba(P.A, 0.6)], 11);
+
+    ctx.save();
+    ctx.strokeStyle = E.rgba(fg, 0.06); ctx.lineWidth = 3;
+    var R = Math.max(W, H) * 1.15;
+    for (var i = 0; i < 44; i++) {
+      var a = (Math.PI * 2 * i / 44), r2 = R * (i % 2 ? 0.84 : 1);
+      ctx.beginPath(); ctx.moveTo(cx, heroY); ctx.lineTo(cx + Math.cos(a) * r2, heroY + Math.sin(a) * r2); ctx.stroke();
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.strokeStyle = E.rgba(fg, 0.2); ctx.lineWidth = 1.6;
+    ctx.strokeRect(40, 40, W - 80, H - 80);
+    ctx.restore();
+
+    E.text(ctx, {
+      t: 'بمناسبة الافتتاح', x: cx, y: Math.round(H * 0.082), vAlign: 'top', size: 28, w: 700,
+      f: 'Cairo', color: E.rgba(fg, 0.8), align: 'center'
+    });
+
+    E.text(ctx, {
+      t: 'افتتاح', x: cx, y: heroY, vAlign: 'middle', size: 236, w: 400,
+      f: 'Lalezar', color: fg, align: 'center'
+    });
+
+    E.para(ctx, {
+      t: D.shop || '', x: cx, y: Math.round(H * 0.378), maxW: W - 2 * m, size: 68, min: 42,
+      maxLines: 1, lh: 1.32, w: 900, f: 'Cairo', color: fg, align: 'center', vAlign: 'top'
+    });
+
+    if (D.headline) {
+      E.para(ctx, {
+        t: D.headline, x: cx, y: Math.round(H * (S.story ? 0.468 : 0.448)), maxW: W - 2 * m - 20, size: 42, min: 28,
+        maxLines: 2, lh: 1.45, w: 600, f: 'Cairo', color: E.rgba(fg, 0.88), align: 'center', vAlign: 'top'
+      });
+    }
+
+    if (D.extra) {
+      var dt = E.numeric(D.extra, D.digits);
+      E.setFont(ctx, { f: 'Cairo', w: 800, s: 36 });
+      var bw = Math.min(E.mw(ctx, dt) + 150, W - 2 * m);
+      var by = Math.round(H * (S.story ? 0.60 : 0.535));
+      E.ribbon(ctx, cx - bw / 2, by, bw, 96, A, 22);
+      E.text(ctx, {
+        t: dt, x: cx, y: by + 48, vAlign: 'middle', size: 36, w: 800, f: 'Cairo',
+        color: onA, align: 'center'
+      });
+    }
+
+    var ch = 258, cy2 = H - S.stripH - 40 - ch;
+    ctx.save();
+    ctx.shadowColor = E.rgba('#000000', 0.24); ctx.shadowBlur = 44; ctx.shadowOffsetY = 16;
+    E.rrPath(ctx, m, cy2, W - 2 * m, ch, 30);
+    ctx.fillStyle = P.paper; ctx.fill();
+    ctx.restore();
+
+    var tx = W - m - 46;
+    E.text(ctx, {
+      t: 'للاستفسار والحجز', x: tx, y: cy2 + 42, vAlign: 'top', size: 23, w: 700, f: 'Cairo',
+      color: E.rgba(P.ink, 0.45), align: 'right'
+    });
+    if (D.phone) {
+      E.text(ctx, {
+        t: E.numeric(D.phone, D.digits), x: tx, y: cy2 + 76, vAlign: 'top', size: 60, w: 900,
+        f: 'Cairo', color: P.ink, align: 'right'
+      });
+    }
+    if (D.address) {
+      E.text(ctx, {
+        t: D.address, x: tx, y: cy2 + 168, vAlign: 'top', size: 27, w: 500, f: 'Cairo',
+        color: E.rgba(P.ink, 0.62), align: 'right'
+      });
+    }
+    ctx.fillStyle = A;
+    ctx.fillRect(m + 48, cy2 + ch / 2 - 58, 5, 116);
+
+    ART.row(ctx, ['scissors', 'ribbon', 'spark'], m + Math.round(W * 0.115), Math.round(H * 0.090), Math.round(H * 0.030), Math.round(H * 0.024), E.rgba(fg, 0.88), { sw: 2 });
+    E.strip(ctx, S, D, { bg: E.mix(bg, '#000000', 0.16), color: E.rgba(fg, 0.5) });
+  }
+
+  /* ================= 5. توصيل وأوردرات ================= */
+  function drawDelivery(ctx, S, D) {
+    var W = S.W, H = S.H, m = S.m;
+    var P = E.palette(D);
+    var inkC = P.ink, A = P.A, onP = P.onP;
+    var right = W - m;
+    var headH = Math.round(H * (S.story ? 0.46 : 0.475));
+
+    ctx.fillStyle = P.paper; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = P.P; ctx.fillRect(0, 0, W, headH);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, W, headH); ctx.clip();
+    ctx.fillStyle = E.rgba(A, 0.16);
+    ctx.beginPath(); ctx.arc(W + 60, headH + 40, 380, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    ART.dashedPath(ctx, [[Math.round(W * 0.055), Math.round(headH * 0.95)], [Math.round(W * 0.32), Math.round(headH * 0.76)], [Math.round(W * 0.21), Math.round(headH * 0.52)]], E.rgba(E.on(P.P), 0.40), 5, [14, 18]);
+
+    E.identity(ctx, D, {
+      x: right, y: Math.round(H * 0.055), size: 66, align: 'right', color: onP,
+      color2: onP, monoFill: E.rgba(onP, 0.16), monoInk: onP, nameSize: 30, gap: 20
+    });
+
+    E.setFont(ctx, { f: 'Cairo', w: 800, s: 23 });
+    var pillT = 'توصيل سريع';
+    var pillW = E.mw(ctx, pillT) + 56;
+    var pillY = Math.round(H * 0.055) + 6;
+    E.rrPath(ctx, m, pillY, pillW, 50, 25);
+    ctx.fillStyle = A; ctx.fill();
+    E.text(ctx, {
+      t: pillT, x: m + pillW / 2, y: pillY + 25, vAlign: 'middle',
+      size: 23, w: 800, f: 'Cairo', color: P.onA, align: 'center'
+    });
+
+    E.para(ctx, {
+      t: D.headline || '', x: right, y: Math.round(headH * 0.26), maxW: W - 2 * m, size: 108,
+      min: 52, maxLines: 3, lh: 1.22, w: 900, f: 'Cairo', color: onP, align: 'right',
+      vAlign: 'top', balance: true
+    });
+
+    if (D.extra) {
+      E.text(ctx, {
+        t: D.extra, x: right, y: Math.round(headH * 0.78), vAlign: 'top', size: 38, w: 800,
+        f: 'Cairo', color: A, align: 'right'
+      });
+    }
+
+    var cardH = 210, cardY = H - S.stripH - 44 - cardH;
+    var items = lines(D.sub).slice(0, 3);
+    var listTop = Math.round(headH + H * 0.055);
+    var gap = items.length ? Math.min(280, (cardY - listTop) / items.length) : 0;
+
+    var dIcons = ['scooter', 'clock', 'pin'];
+    items.forEach(function (it, i) {
+      var ry = listTop + i * gap;
+      ctx.fillStyle = E.rgba(inkC, 0.14);
+      ctx.fillRect(m, ry, W - 2 * m, 1.6);
+      var cxx = right - 30, cyy = ry + gap / 2;
+      ctx.fillStyle = P.P; ctx.beginPath(); ctx.arc(cxx, cyy, 32, 0, Math.PI * 2); ctx.fill();
+      ART.icon(ctx, dIcons[i] || 'scooter', cxx, cyy, Math.round(H * 0.036), onP, { sw: 2.1 });
+      E.text(ctx, {
+        t: '', x: cxx, y: cyy, vAlign: 'middle', size: 26,
+        w: 800, f: 'Cairo', color: onP, align: 'center'
+      });
+      E.para(ctx, {
+        t: it, x: right - 84, y: cyy, maxW: W - 2 * m - 100, size: 34, min: 24, maxLines: 1,
+        lh: 1.4, w: 700, f: 'Cairo', color: inkC, align: 'right', vAlign: 'middle'
+      });
+    });
+
+    E.rrPath(ctx, m, cardY, W - 2 * m, cardH, 30);
+    ctx.fillStyle = P.P; ctx.fill();
+
+    var tx = W - m - 42, ccy = cardY + cardH / 2;
+    E.text(ctx, {
+      t: 'اطلب دلوقتي', x: tx, y: ccy - 78, vAlign: 'top', size: 26, w: 700, f: 'Cairo',
+      color: E.rgba(onP, 0.72), align: 'right'
+    });
+    if (D.phone) {
+      E.text(ctx, {
+        t: E.numeric(D.phone, D.digits), x: tx, y: ccy - 38, vAlign: 'top', size: 64, w: 900,
+        f: 'Cairo', color: onP, align: 'right'
+      });
+    }
+    if (D.address) {
+      E.text(ctx, {
+        t: D.address, x: tx, y: ccy + 52, vAlign: 'top', size: 25, w: 500, f: 'Cairo',
+        color: E.rgba(onP, 0.62), align: 'right'
+      });
+    }
+
+    E.strip(ctx, S, D, { bg: E.mix(P.paper, inkC, 0.06), color: E.rgba(inkC, 0.45) });
+  }
+
+  /* ================= 6. وظائف ومطلوب ================= */
+  function drawJobs(ctx, S, D) {
+    var W = S.W, H = S.H, m = S.m;
+    var P = E.palette(D);
+    var inkC = P.ink, A = P.accentOnPaper, onP = P.onP;
+    var right = W - m;
+    var headH = Math.round(H * (S.story ? 0.40 : 0.415));
+    var bodyBot = H - S.stripH;
+
+    ctx.fillStyle = P.paper; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = P.P; ctx.fillRect(0, 0, W, headH);
+    ART.hatch(ctx, 0, 0, W, headH, E.on(P.P), 0.10, 26);
+
+    E.text(ctx, {
+      t: D.shop || '', x: right, y: Math.round(H * 0.055), vAlign: 'top', size: 30,
+      w: 800, f: 'Cairo', color: onP, align: 'right'
+    });
+
+    E.setFont(ctx, { f: 'Cairo', w: 800, s: 24 });
+    var kick = 'وظائف متاحة';
+    var kw = E.mw(ctx, kick) + 56;
+    E.rrPath(ctx, m, Math.round(H * 0.055), kw, 50, 25);
+    ctx.fillStyle = A; ctx.fill();
+    E.text(ctx, {
+      t: kick, x: m + kw / 2, y: Math.round(H * 0.055) + 25, vAlign: 'middle', size: 24,
+      w: 800, f: 'Cairo', color: P.onA, align: 'center'
+    });
+
+    E.text(ctx, {
+      t: 'مطلوب', x: right, y: Math.round(headH * 0.33), vAlign: 'top', size: 190, w: 900,
+      f: 'Cairo', color: onP, align: 'right'
+    });
+
+    if (D.headline) {
+      E.para(ctx, {
+        t: D.headline, x: right, y: Math.round(headH * 0.775), maxW: W - 2 * m, size: 46,
+        min: 30, maxLines: 1, lh: 1.4, w: 700, f: 'Cairo', color: A, align: 'right', vAlign: 'top'
+      });
+    }
+
+    var ctaY = bodyBot - 200;
+    var items = lines(D.sub).slice(0, 4);
+    var listTop = headH + 44;
+    var rowH = items.length ? Math.min(280, Math.max(86, (ctaY - 44 - listTop) / items.length)) : 0;
+
+    var jIcons = ['megaphone', 'phone', 'clock', 'pin'];
+    items.forEach(function (it, i) {
+      var ry = listTop + i * rowH;
+      ctx.fillStyle = E.rgba(inkC, 0.14);
+      ctx.fillRect(m, ry, W - 2 * m, 1.6);
+      ART.icon(ctx, jIcons[i] || 'phone', m + 40, ry + rowH * 0.5, Math.round(H * 0.040), A, { sw: 1.9 });
+      E.text(ctx, {
+        t: E.numeric(('0' + (i + 1)).slice(-2), D.digits), x: right, y: ry + rowH / 2,
+        vAlign: 'middle', size: 24, w: 800, f: 'Cairo', color: A, align: 'right'
+      });
+      E.para(ctx, {
+        t: it, x: right - 68, y: ry + rowH / 2, maxW: W - 2 * m - 80, size: 35, min: 24,
+        maxLines: 1, lh: 1.4, w: 700, f: 'Cairo', color: inkC, align: 'right', vAlign: 'middle'
+      });
+    });
+
+    ctx.fillStyle = E.rgba(inkC, 0.14);
+    ctx.fillRect(m, ctaY, W - 2 * m, 1.6);
+
+    E.text(ctx, {
+      t: 'ابعت السي في على واتساب', x: right, y: ctaY + 30, vAlign: 'top', size: 27,
+      w: 600, f: 'Cairo', color: E.rgba(inkC, 0.58), align: 'right'
+    });
+    if (D.phone) {
+      E.text(ctx, {
+        t: E.numeric(D.phone, D.digits), x: right, y: ctaY + 68, vAlign: 'top', size: 60,
+        w: 900, f: 'Cairo', color: P.P, align: 'right'
+      });
+    }
+    if (D.extra) {
+      E.text(ctx, {
+        t: D.extra, x: right, y: ctaY + 148, vAlign: 'top', size: 25, w: 500, f: 'Cairo',
+        color: E.rgba(inkC, 0.52), align: 'right'
+      });
+    }
+
+    E.strip(ctx, S, D, { bg: E.mix(P.paper, inkC, 0.06), color: E.rgba(inkC, 0.45) });
+  }
+
+  /* ================= القائمة ================= */
+  /* ================= 7. منيو ================= */
+  function drawMenu(ctx, S, D) {
+    var W = S.W, H = S.H, m = S.m;
+    var P = E.palette(D), c1 = P.P, A = P.A;
+    var bandH = Math.round(H * (S.story ? 0.265 : 0.250));
+    var paperTop = bandH, paperBot = H - S.stripH;
+
+    ctx.fillStyle = c1; ctx.fillRect(0, 0, W, H);
+    if (D.photo) {
+      E.photoFrame(ctx, D.photo, 0, 0, W, bandH, { radius: 0 });
+      var g = ctx.createLinearGradient(0, 0, 0, bandH);
+      g.addColorStop(0, E.rgba(c1, 0.50)); g.addColorStop(1, E.rgba(c1, 0.95));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, bandH);
+    } else {
+      E.starLattice(ctx, W, bandH, A, 0.11, 96);
+    }
+    ctx.fillStyle = A; ctx.fillRect(0, paperTop - 10, W, 10);
+
+    E.identity(ctx, D, {
+      x: W - m, y: Math.round(bandH * 0.18), size: 80, align: 'right', color: P.onP, color2: c1,
+      monoFill: A, monoInk: P.onA, nameSize: 38
+    });
+    var pillY = Math.round(bandH * 0.22), pillW = 200, pillH = 58;
+    E.ribbon(ctx, m, pillY, pillW, pillH, A, 14);
+    E.text(ctx, {
+      t: 'المنيو', x: m + pillW / 2, y: pillY + pillH / 2, vAlign: 'middle', size: 30, w: 800,
+      f: 'Cairo', color: P.onA, align: 'center'
+    });
+    E.para(ctx, {
+      t: D.headline || 'قايمة الأكل', x: W - m, y: Math.round(bandH * 0.50), maxW: W - 2 * m,
+      size: 84, min: 44, maxLines: 1, lh: 1.2, w: 900, f: 'Cairo', color: P.onP, align: 'right',
+      vAlign: 'top', balance: true
+    });
+    ART.row(ctx, ['cutlery', 'fire', 'cup'], m + 104, Math.round(bandH * 0.62), 46, 30, E.rgba(P.onP, 0.9), { sw: 2 });
+    if (D.sub) {
+      E.text(ctx, {
+        t: D.sub, x: W - m, y: bandH - 58, vAlign: 'bottom', size: 30, w: 600, f: 'Cairo',
+        color: E.rgba(P.onP, 0.85), align: 'right'
+      });
+    }
+
+    ctx.fillStyle = P.paper; ctx.fillRect(0, paperTop, W, H - paperTop);
+    var items = parseMenu(D.rows);
+    var footTop = paperBot - Math.round(H * 0.118);
+    var top = paperTop + Math.round(H * 0.048);
+    var accentOnPaper = E.ensure(A, P.paper, 4.6);
+    if (items.length) {
+      E.menuBlock(ctx, {
+        items: items, x: m, y: top, w: W - 2 * m, maxH: footTop - top - 10, size: 46, min: 21,
+        color: P.ink, accent: accentOnPaper, priceColor: accentOnPaper, digits: D.digits
+      });
+    } else {
+      E.text(ctx, {
+        t: 'اكتب أصنافك في خانة المنيو: كل صنف في سطر، الاسم - السعر', x: W / 2, y: top + 70,
+        size: 30, w: 600, f: 'Cairo', color: E.rgba(P.ink, 0.45), align: 'center'
+      });
+    }
+
+    ctx.fillStyle = E.rgba(c1, 0.12);
+    ctx.fillRect(m, footTop, W - 2 * m, 2);
+    var fy = footTop + 26, pillH2 = 88;
+    if (D.phone) {
+      var pw = Math.round(W * 0.40);
+      E.rrPath(ctx, W - m - pw, fy, pw, pillH2, pillH2 / 2);
+      ctx.fillStyle = c1; ctx.fill();
+      E.text(ctx, {
+        t: E.numeric(D.phone, D.digits), x: W - m - pw / 2, y: fy + pillH2 / 2, vAlign: 'middle',
+        size: 42, w: 800, f: 'Cairo', color: P.onP, align: 'center'
+      });
+      if (D.address) {
+        E.text(ctx, {
+          t: D.address, x: W - m - pw - 26, y: fy + pillH2 / 2, vAlign: 'middle', size: 29, w: 600,
+          f: 'Cairo', color: E.rgba(P.ink, 0.78), align: 'right'
+        });
+      }
+    } else if (D.address) {
+      E.text(ctx, {
+        t: D.address, x: W - m, y: fy + pillH2 / 2, vAlign: 'middle', size: 32, w: 700,
+        f: 'Cairo', color: E.rgba(P.ink, 0.85), align: 'right'
+      });
+    }
+    E.strip(ctx, S, D, { bg: E.rgba(c1, 0.06), color: E.rgba(P.ink, 0.6) });
+  }
+
+  /* ================= 8. قائمة أسعار ================= */
+  function drawPriceList(ctx, S, D) {
+    var W = S.W, H = S.H, m = S.m;
+    var P = E.palette(D), c1 = P.P, A = P.A;
+    var headH = Math.round(H * (S.story ? 0.175 : 0.165));
+
+    ctx.fillStyle = P.paper; ctx.fillRect(0, 0, W, H);
+    ART.grid(ctx, 0, Math.round(H * 0.20), W, H - S.stripH - Math.round(H * 0.20), P.P, 0.085, Math.round(W * 0.062));
+    ctx.fillStyle = c1; ctx.fillRect(0, 0, W, headH);
+    ctx.save();
+    ctx.fillStyle = A;
+    ctx.beginPath();
+    ctx.moveTo(0, headH); ctx.lineTo(W * 0.46, headH); ctx.lineTo(0, headH - Math.round(H * 0.035));
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+
+    E.identity(ctx, D, {
+      x: W - m, y: Math.round(headH * 0.20), size: 74, align: 'right', color: P.onP, color2: c1,
+      monoFill: A, monoInk: P.onA, nameSize: 36
+    });
+    E.para(ctx, {
+      t: D.headline || 'قائمة الأسعار', x: W - m, y: Math.round(headH * 0.52), maxW: W - 2 * m,
+      size: 74, min: 40, maxLines: 1, lh: 1.15, w: 900, f: 'Cairo', color: P.onP, align: 'right',
+      vAlign: 'top', balance: true
+    });
+
+    var items = parseMenu(D.rows);
+    var footH = Math.round(H * 0.135);
+    var top = headH + Math.round(H * 0.055);
+    var maxH = H - S.stripH - footH - top;
+    var gapX = Math.round(W * 0.045);
+    var colW = (W - 2 * m - gapX) / 2;
+    var accentOnPaper = E.ensure(A, P.paper, 4.6);
+
+    var rowsN = 0, i;
+    for (i = 0; i < items.length; i++) rowsN += items[i].kind === 'section' ? 1.7 : 1;
+    if (!rowsN) rowsN = 1;
+    var unit = Math.min(Math.round(H * 0.058), Math.floor(maxH / rowsN));
+    var nameSize = Math.max(20, Math.round(unit * 0.56));
+    /* نظبط حجم الخط على أوسع اسم + سعره في العمود */
+    var widest = 0, k2, q;
+    for (k2 = 0; k2 < 16; k2++) {
+      widest = 0;
+      for (q = 0; q < items.length; q++) {
+        if (items[q].kind !== 'item') continue;
+        E.setFont(ctx, { f: 'Cairo', w: 600, s: nameSize });
+        var wn = ctx.measureText(E.bidi(E.numeric(items[q].name, D.digits))).width;
+        E.setFont(ctx, { f: 'Cairo', w: 800, s: Math.round(nameSize * 0.98) });
+        var wp = ctx.measureText(E.bidi(E.numeric(items[q].price, D.digits))).width;
+        if (wn + wp + 30 > widest) widest = wn + wp + 30;
+      }
+      if (widest <= colW || nameSize <= 16) break;
+      nameSize = Math.max(16, Math.round(nameSize * 0.93));
+    }
+
+    var cols = [W - m, W - m - colW - gapX];
+    var col = 0, cy = top;
+
+    var secIdx = 0;
+    function drawRows(u, ns) {
+      col = 0; cy = top;
+      for (var j = 0; j < items.length; j++) {
+        var it = items[j];
+        if (it.kind === 'section') {
+          if (col !== 0) { col = 0; cy += u; }
+        var bh = Math.min(Math.round(u * 1.20), Math.round(ns * 2.3));
+        ctx.fillStyle = E.rgba(c1, 0.10);
+        ctx.fillRect(m, cy, W - 2 * m, bh);
+        ctx.fillStyle = c1;
+        ctx.fillRect(W - m - 8, cy, 8, bh);
+        E.text(ctx, {
+          t: it.label, x: W - m - 26, y: cy + Math.round(bh / 2), vAlign: 'middle',
+          size: Math.round(ns * 1.05), w: 800, f: 'Cairo', color: c1, align: 'right'
+        });
+        E.setFont(ctx, { f: 'Cairo', w: 800, s: Math.round(ns * 1.05) });
+        var lblW = E.mw(ctx, it.label);
+        var icoS = Math.round(bh * 0.62);
+        ART.icon(ctx, ['cart', 'tag', 'coin', 'gift'][secIdx % 4], W - m - 30 - lblW - 22 - icoS / 2,
+          cy + Math.round(bh / 2), icoS, c1, { sw: 2 });
+        secIdx++;
+        cy += bh + Math.round(u * 0.34);
+      } else {
+        var xr = cols[col];
+        var nm = E.bidi(E.numeric(it.name, D.digits));
+        var ptxt = E.bidi(E.numeric(it.price, D.digits));
+        var base = cy + Math.round(u * 0.52);
+        ctx.save();
+        E.setFont(ctx, { f: "Cairo", w: 600, s: ns });
+        ctx.fillStyle = P.ink; ctx.textAlign = 'right'; ctx.direction = 'rtl';
+        ctx.fillText(nm, xr, base);
+        E.setFont(ctx, { f: "Cairo", w: 800, s: Math.round(ns * 0.98) });
+        ctx.fillStyle = accentOnPaper;
+        ctx.textAlign = 'left';
+        ctx.fillText(ptxt, xr - colW, base);
+        ctx.fillStyle = E.rgba(c1, 0.16);
+        ctx.fillRect(xr - colW, cy + Math.round(u * 0.92), colW, 2);
+        ctx.restore();
+        col = col === 0 ? 1 : 0;
+        if (col === 0) cy += u;
+      }
+      }
+      return cy;
+    }
+
+    var endY = drawRows(unit, nameSize);
+    var used = endY - top;
+
+    /* نكبّر الصفوف والخط مع بعض لحد ما القايمة تملأ المساحة المتاحة */
+    if (used > 0) {
+      var fitU = Math.floor(unit * maxH / used);
+      var fitN = Math.round(nameSize * maxH / used);
+      var capU = Math.round(H * 0.17);
+      if (fitU > capU) { fitU = capU; fitN = Math.round(nameSize * capU / unit); }
+      if (fitN > Math.round(fitU * 0.66)) fitN = Math.round(fitU * 0.66);
+      var guard = 0;
+      while (fitN > 16 && guard++ < 40) {
+        var wmax = 0;
+        for (var z = 0; z < items.length; z++) {
+          if (items[z].kind !== 'item') continue;
+          E.setFont(ctx, { f: 'Cairo', w: 600, s: fitN });
+          var wz = ctx.measureText(E.bidi(E.numeric(items[z].name, D.digits))).width;
+          E.setFont(ctx, { f: 'Cairo', w: 800, s: Math.round(fitN * 0.98) });
+          var pz = ctx.measureText(E.bidi(E.numeric(items[z].price, D.digits))).width;
+          if (wz + pz + 34 > wmax) wmax = wz + pz + 34;
+        }
+        if (wmax <= colW) break;
+        fitN -= 2;
+      }
+      if (fitU > unit + 2 || fitN > nameSize + 2) {
+        ctx.fillStyle = P.paper; ctx.fillRect(0, headH + 1, W, H - headH - 1);
+        drawRows(fitU, fitN);
+      }
+    }
+
+    var fy = H - S.stripH - footH;
+    ctx.fillStyle = c1; ctx.fillRect(0, fy, W, footH);
+    ctx.fillStyle = A; ctx.fillRect(0, fy, W, 8);
+    if (D.phone) {
+      E.text(ctx, {
+        t: E.numeric(D.phone, D.digits), x: W - m, y: fy + footH * 0.40, vAlign: 'middle',
+        size: Math.round(footH * 0.40), w: 900, f: 'Cairo', color: P.onP, align: 'right'
+      });
+    }
+    if (D.address) {
+      E.text(ctx, {
+        t: D.address, x: W - m, y: fy + footH * 0.78, vAlign: 'middle', size: Math.round(footH * 0.22),
+        w: 600, f: 'Cairo', color: E.rgba(P.onP, 0.8), align: 'right'
+      });
+    }
+    E.strip(ctx, S, D, { bg: E.rgba(c1, 0.10), color: E.rgba(P.ink, 0.55) });
+  }
+
+  /* ================= 9. لافتة المحل (عريضة) ================= */
+  function drawSign(ctx, S, D) {
+    var W = S.W, H = S.H, m = S.m;
+    var P = E.palette(D), c1 = P.P, A = P.A;
+    ctx.fillStyle = c1; ctx.fillRect(0, 0, W, H);
+    ART.waves(ctx, m, Math.round(H * 0.878), W - 2 * m, E.rgba(E.on(P.P), 0.45), 1, 10, 34);
+    ctx.fillStyle = A; ctx.fillRect(0, 0, W, 16); ctx.fillRect(0, H - 16, W, 16);
+
+    var box = Math.round(H * 0.40);
+    E.logoBox(ctx, D, {
+      x: m, y: Math.round((H - box) / 2), size: box, align: 'left', color: P.onP, color2: c1,
+      monoFill: A, monoInk: P.onA
+    });
+
+    var pillW = Math.round(W * 0.175), pillH = Math.round(H * 0.15);
+    var nameMaxW = W - 2 * m - box - pillW - Math.round(W * 0.10);
+    E.para(ctx, {
+      t: D.shop || 'اسم المحل', x: W / 2 + Math.round(W * 0.012),
+      y: Math.round(H * (D.headline ? 0.30 : 0.40)),
+      maxW: nameMaxW, size: Math.round(H * 0.30), min: 40, maxLines: 1, lh: 1.1, w: 900, f: 'Cairo',
+      color: P.onP, align: 'center', vAlign: 'top', balance: true
+    });
+    if (D.headline) {
+      E.text(ctx, {
+        t: D.headline, x: W / 2 + Math.round(W * 0.012), y: Math.round(H * 0.74), vAlign: 'middle',
+        size: Math.round(H * 0.105), w: 600, f: 'Cairo', color: E.rgba(P.onP, 0.86), align: 'center'
+      });
+    }
+    if (D.phone) {
+      E.rrPath(ctx, W - m - pillW, Math.round((H - pillH) / 2), pillW, pillH, pillH / 2);
+      ctx.fillStyle = A; ctx.fill();
+      E.text(ctx, {
+        t: E.numeric(D.phone, D.digits), x: W - m - pillW / 2, y: H / 2, vAlign: 'middle',
+        size: Math.round(pillH * 0.40), w: 900, f: 'Cairo', color: P.onA, align: 'center'
+      });
+    }
+  }
+
+  /* ================= 10. رول أب ================= */
+  function drawRollup(ctx, S, D) {
+    var W = S.W, H = S.H, m = S.m;
+    var P = E.palette(D), c1 = P.P, A = P.A;
+    var topH = Math.round(H * 0.105);
+    ctx.fillStyle = P.paper; ctx.fillRect(0, 0, W, H);
+    ART.corners(ctx, m * 0.7, H * 0.145, W - m * 1.4, H - S.stripH - H * 0.30, E.rgba(P.A, 0.45), 60, 4);
+    ctx.fillStyle = c1; ctx.fillRect(0, 0, W, topH);
+    ctx.fillStyle = A; ctx.fillRect(0, topH, W, 14);
+
+    E.identity(ctx, D, {
+      x: W - m, y: Math.round(topH * 0.16), size: 104, align: 'right', color: P.onP, color2: c1,
+      monoFill: A, monoInk: P.onA, nameSize: 46
+    });
+
+    var hy = topH + Math.round(H * 0.045);
+    var head = E.para(ctx, {
+      t: D.headline || 'عرض الشهر', x: W - m, y: hy, maxW: W - 2 * m, size: Math.round(H * 0.055),
+      min: 42, maxLines: 2, lh: 1.22, w: 900, f: 'Cairo', color: P.ink, align: 'right',
+      vAlign: 'top', balance: true
+    });
+
+    var bandH = Math.round(H * 0.105);
+    var bandY = H - S.stripH - bandH;
+
+    /* المربعات تحت الصورة تتثبت فوق الشريط، والصورة تاخد الباقي */
+    var bullets = lines(D.sub).slice(0, 4);
+    var bSize = Math.round(H * 0.0205);
+    var bStep = Math.round(bSize * 2.15);
+    var blockH = bullets.length ? bullets.length * bStep : 0;
+    var by = bandY - Math.round(H * 0.040) - blockH;
+    var phY = hy + head.h + Math.round(H * 0.032);
+    var phH = Math.max(Math.round(H * 0.24), by - Math.round(H * 0.034) - phY);
+    if (phY + phH > by - Math.round(H * 0.020)) phH = by - Math.round(H * 0.020) - phY;
+
+    E.photoFrame(ctx, D.photo, m, phY, W - 2 * m, phH, {
+      hint: 'حط صورة المنتج هنا', bg: E.rgba(c1, 0.10), line: E.rgba(c1, 0.42),
+      stroke: E.rgba(A, 0.55), radius: Math.round(W * 0.035)
+    });
+
+    var rIcons = ['check', 'truck', 'gift', 'clock'];
+    bullets.forEach(function (b, i) {
+      var yy = by + i * bStep;
+      ART.icon(ctx, rIcons[i] || 'check', W - m - bSize * 0.62, yy + bSize * 0.42, bSize * 1.72, A, { sw: 2.5 });
+      E.text(ctx, {
+        t: b, x: W - m - bSize * 1.6, y: yy + bSize * 0.42, vAlign: 'middle', size: bSize, w: 700,
+        f: 'Cairo', color: P.ink, align: 'right'
+      });
+    });
+    ctx.fillStyle = c1; ctx.fillRect(0, bandY, W, bandH);
+    ctx.fillStyle = A; ctx.fillRect(0, bandY, W, 10);
+    if (D.phone) {
+      E.text(ctx, {
+        t: E.numeric(D.phone, D.digits), x: W - m, y: bandY + bandH * 0.40, vAlign: 'middle',
+        size: Math.round(bandH * 0.34), w: 900, f: 'Cairo', color: P.onP, align: 'right'
+      });
+    }
+    if (D.address) {
+      E.text(ctx, {
+        t: D.address, x: W - m, y: bandY + bandH * 0.76, vAlign: 'middle', size: Math.round(bandH * 0.20),
+        w: 600, f: 'Cairo', color: E.rgba(P.onP, 0.82), align: 'right'
+      });
+    }
+    E.strip(ctx, S, D, { bg: E.rgba(c1, 0.12), color: E.rgba(P.ink, 0.55) });
+  }
+
+/* ---- أدوات رسم للقوالب الموسمية ---- */
+function archPath(ctx, x1, x2, topY, botY, spring) {
+  var cx = (x1 + x2) / 2, k = topY + (spring - topY) * 0.10;
+  ctx.beginPath();
+  ctx.moveTo(x1, botY);
+  ctx.lineTo(x1, spring);
+  ctx.quadraticCurveTo(x1, k, cx, topY);
+  ctx.quadraticCurveTo(x2, k, x2, spring);
+  ctx.lineTo(x2, botY);
+}
+function lantern(ctx, cx, top, h, w, ink, gold) {
+  ctx.save();
+  ctx.strokeStyle = E.rgba(gold, 0.75); ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(cx, top); ctx.lineTo(cx, top + h * 0.20); ctx.stroke();
+  var by = top + h * 0.20, bh = h * 0.56;
+  ctx.fillStyle = E.rgba(ink, 0.85);
+  E.rrPath(ctx, cx - w / 2, by, w, bh, w * 0.30); ctx.fill();
+  ctx.strokeStyle = E.rgba(gold, 0.9); ctx.lineWidth = 2.4;
+  E.rrPath(ctx, cx - w / 2, by, w, bh, w * 0.30); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx - w * 0.34, by + 2); ctx.quadraticCurveTo(cx, by - h * 0.13, cx + w * 0.34, by + 2);
+  ctx.closePath(); ctx.fillStyle = E.rgba(gold, 0.9); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, by + bh + h * 0.045, w * 0.11, 0, Math.PI * 2);
+  ctx.fillStyle = E.rgba(gold, 0.9); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, by + bh * 0.52, w * 0.17, 0, Math.PI * 2);
+  ctx.fillStyle = E.rgba(gold, 0.28); ctx.fill();
+  ctx.restore();
+}
+function crescent(ctx, cx, cy, r, color) {
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.beginPath(); ctx.arc(cx + r * 0.42, cy - r * 0.18, r * 0.86, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function medallion(ctx, cx, cy, r, c1, gold, paper) {
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = gold; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, r * 0.90, 0, Math.PI * 2); ctx.fillStyle = paper; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, r * 0.80, 0, Math.PI * 2); ctx.strokeStyle = E.rgba(gold, 0.85); ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = E.rgba(gold, 0.9);
+  for (var i = 0; i < 24; i++) {
+    var a = (i / 24) * Math.PI * 2;
+    ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r * 0.85, cy + Math.sin(a) * r * 0.85, r * 0.022, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = E.rgba(c1, 0.90);
+  E.star8(ctx, cx, cy, r * 0.60, 0.46); ctx.fill();
+  ctx.restore();
+}
+
+/* ================= رمضان — قوس المحراب ================= */
+function drawRamadan(ctx, S, D) {
+  var W = S.W, H = S.H, m = S.m;
+  var P = E.palette(D), c1 = P.P;
+  var bg = E.ink(c1), gold = E.ensure(P.A, bg, 4.8), fg = E.on(bg);
+  var cx = W / 2;
+
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  E.starLattice(ctx, W, H, gold, 0.055, Math.round(W / 6.5));
+
+  var lt = Math.round(H * 0.012), lh = Math.round(H * 0.085), lw = Math.round(W * 0.042);
+  for (var i = 0; i < 5; i++) {
+    var lx = m + lw * 0.8 + i * ((W - 2 * m - lw * 1.6) / 4);
+    lantern(ctx, lx, lt + (i % 2 ? Math.round(H * 0.012) : 0), lh, lw, bg, gold);
+  }
+
+  var ax1 = Math.round(W * 0.115), ax2 = W - ax1;
+  var aTop = Math.round(H * 0.145), aBot = H - S.stripH - Math.round(H * 0.015), aSpring = Math.round(H * 0.40);
+  ctx.save();
+  ctx.strokeStyle = E.rgba(gold, 0.55); ctx.lineWidth = 3;
+  archPath(ctx, ax1, ax2, aTop, aBot, aSpring); ctx.stroke();
+  ctx.strokeStyle = E.rgba(gold, 0.22); ctx.lineWidth = 1.4;
+  archPath(ctx, ax1 + 16, ax2 - 16, aTop + 18, aBot, aSpring); ctx.stroke();
+  ctx.restore();
+
+  crescent(ctx, cx, aTop + Math.round(H * 0.052), Math.round(H * 0.030), gold);
+
+  ART.row(ctx, ['lantern', 'crescent', 'star'], cx, Math.round(H * 0.250), Math.round(H * 0.030), Math.round(H * 0.022), E.rgba(gold, 0.85), { sw: 1.9 });
+
+  E.para(ctx, {
+    t: D.headline || 'رمضان كريم', x: cx, y: Math.round(H * 0.325), maxW: W - 2 * ax1 - 40,
+    size: Math.round(H * 0.088), min: 54, maxLines: 2, lh: 1.34, w: 700, f: 'Aref Ruqaa',
+    color: fg, align: 'center', vAlign: 'middle', balance: true, wordGap: 0.22
+  });
+
+  var ry = Math.round(H * 0.545);
+  if (D.extra) {
+    E.setFont(ctx, { f: 'Cairo', w: 800, s: Math.round(H * 0.036) });
+    var ew = Math.min(E.mw(ctx, D.extra) + Math.round(W * 0.14), W - 2 * ax1 - 30);
+    E.ribbon(ctx, cx - ew / 2, ry, ew, Math.round(H * 0.062), gold, Math.round(H * 0.022));
+    E.text(ctx, {
+      t: D.extra, x: cx, y: ry + Math.round(H * 0.031), vAlign: 'middle',
+      size: Math.round(H * 0.036), w: 800, f: 'Cairo', color: E.on(gold), align: 'center'
+    });
+    ry += Math.round(H * 0.085);
+  }
+
+  var bl = lines(D.sub).slice(0, 3);
+  bl.forEach(function (b, k) {
+    E.text(ctx, {
+      t: b, x: cx, y: ry + k * Math.round(H * 0.042), vAlign: 'middle', size: Math.round(H * 0.026),
+      w: 600, f: 'Cairo', color: E.rgba(fg, 0.88), align: 'center'
+    });
+  });
+
+  E.text(ctx, {
+    t: D.shop || 'اسم المحل', x: cx, y: aBot - Math.round(H * 0.075), vAlign: 'middle',
+    size: Math.round(H * 0.033), w: 900, f: 'Cairo', color: gold, align: 'center'
+  });
+  if (D.phone) {
+    E.text(ctx, {
+      t: E.numeric(D.phone, D.digits), x: cx, y: aBot - Math.round(H * 0.030), vAlign: 'middle',
+      size: Math.round(H * 0.030), w: 700, f: 'Cairo', color: E.rgba(fg, 0.85), align: 'center'
+    });
+  }
+  E.strip(ctx, S, D, { bg: E.rgba(bg, 0.35), color: E.rgba(fg, 0.5) });
+}
+
+/* ================= عيد الأضحى — بلوك جانبي وميدالية ================= */
+function drawAdha(ctx, S, D) {
+  var W = S.W, H = S.H, m = S.m;
+  var P = E.palette(D), c1 = P.P, A = P.A;
+  var paper = P.paper, ink = P.ink;
+  var gold = E.ensure(A, paper, 4.6);
+  var blockW = Math.round(W * 0.345);
+
+  ctx.fillStyle = paper; ctx.fillRect(0, 0, W, H);
+
+  /* البلوك الجانبي (شمال الصورة) */
+  ctx.fillStyle = c1; ctx.fillRect(0, 0, blockW, H - S.stripH);
+  ctx.fillStyle = A; ctx.fillRect(blockW, 0, 10, H - S.stripH);
+  ART.dotsGrid(ctx, 0, 0, blockW, H - S.stripH, E.rgba(E.on(c1), 0.13), Math.round(W * 0.05), 2.8);
+  var onBlock = E.on(c1);
+  E.para(ctx, {
+    t: 'عيد أضحى', x: blockW / 2, y: Math.round(H * 0.068), maxW: blockW - Math.round(blockW * 0.12),
+    size: Math.round(blockW * 0.155), min: 22, maxLines: 1, lh: 1.25, w: 700, f: 'Cairo',
+    color: E.ensure(A, c1, 4.6), align: 'center', vAlign: 'middle', balance: true
+  });
+  ctx.fillStyle = E.rgba(E.ensure(A, c1, 4.6), 0.55);
+  ctx.fillRect(blockW / 2 - Math.round(blockW * 0.17), Math.round(H * 0.100), Math.round(blockW * 0.34), 3);
+
+  var medR = Math.round(blockW * 0.36);
+  medallion(ctx, blockW / 2, Math.round(H * 0.42), medR, c1, E.ensure(A, c1, 4.6), P.paper);
+  E.text(ctx, {
+    t: 'مبارك', x: blockW / 2, y: Math.round(H * 0.42) + medR * 0.02, vAlign: 'middle',
+    size: Math.round(medR * 0.44), w: 900, f: 'Cairo', color: E.ensure(A, c1, 4.6), align: 'center'
+  });
+
+  if (D.address) {
+    E.para(ctx, {
+      t: D.address, x: blockW / 2, y: Math.round(H * 0.735), maxW: blockW - m, size: Math.round(H * 0.020),
+      min: 16, maxLines: 2, lh: 1.5, w: 600, f: 'Cairo', color: E.rgba(onBlock, 0.75),
+      align: 'center', vAlign: 'top'
+    });
+  }
+
+  /* العمود النصي (يمين) */
+  var tx = W - m, tw = W - blockW - m * 2;
+  E.identity(ctx, D, {
+    x: tx, y: Math.round(H * 0.055), size: Math.round(H * 0.058), align: 'right', color: ink,
+    color2: paper, monoFill: c1, monoInk: paper, nameSize: Math.round(H * 0.028)
+  });
+  ctx.fillStyle = E.rgba(c1, 0.18);
+  ctx.fillRect(tx - tw, Math.round(H * 0.135), tw, 2);
+
+  if (D.extra) {
+    E.text(ctx, {
+      t: D.extra, x: tx, y: Math.round(H * 0.165), vAlign: 'top', size: Math.round(H * 0.024),
+      w: 600, f: 'Cairo', color: gold, align: 'right'
+    });
+  }
+  E.para(ctx, {
+    t: D.headline || 'عيد أضحى مبارك', x: tx, y: Math.round(H * 0.215), maxW: tw,
+    size: Math.round(H * 0.072), min: 44, maxLines: 3, lh: 1.30, w: 900, f: 'Cairo',
+    color: ink, align: 'right', vAlign: 'top', balance: true
+  });
+
+  var bl = lines(D.sub).slice(0, 3);
+  var by = Math.round(H * 0.525);
+  bl.forEach(function (b, k) {
+    var yy = by + k * Math.round(H * 0.072);
+    ctx.fillStyle = gold;
+    ctx.beginPath(); ctx.arc(tx - 10, yy + 10, 9, 0, Math.PI * 2); ctx.fill();
+    E.para(ctx, {
+      t: b, x: tx - 36, y: yy, maxW: tw - 40, size: Math.round(H * 0.026), min: 18, maxLines: 2,
+      lh: 1.4, w: 700, f: 'Cairo', color: E.rgba(ink, 0.88), align: 'right', vAlign: 'top'
+    });
+  });
+
+  if (D.phone) {
+    var ctaInk = E.ensure(A, paper, 4.2);
+    var ctaW = Math.min(tw, Math.round(W * 0.55)), ctaH = Math.round(H * 0.088);
+    var ctaY = H - S.stripH - Math.round(H * 0.045) - ctaH;
+    E.rrPath(ctx, tx - ctaW, ctaY, ctaW, ctaH, ctaH / 2);
+    ctx.fillStyle = ctaInk; ctx.fill();
+    E.text(ctx, {
+      t: E.numeric(D.phone, D.digits), x: tx - ctaW / 2, y: ctaY + ctaH / 2, vAlign: 'middle',
+      size: Math.round(ctaH * 0.46), w: 900, f: 'Cairo', color: E.on(ctaInk), align: 'center'
+    });
+  }
+  E.strip(ctx, S, D, { bg: E.rgba(c1, 0.10), color: E.rgba(ink, 0.55) });
+}
+
+/* ================= عودة المدارس — ورق مسطّر وستيكر ================= */
+function drawSchool(ctx, S, D) {
+  var W = S.W, H = S.H, m = S.m;
+  var P = E.palette(D), c1 = P.P, A = P.A;
+  var paper = P.paper, ink = P.ink;
+  var gold = E.ensure(A, paper, 4.6);
+
+  ctx.fillStyle = paper; ctx.fillRect(0, 0, W, H);
+
+  /* ورق مسطّر */
+  var step = Math.round(H * 0.048);
+  ctx.save();
+  ctx.strokeStyle = E.rgba(c1, 0.13); ctx.lineWidth = 2;
+  for (var y = Math.round(H * 0.20); y < H - S.stripH; y += step) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  ctx.restore();
+  /* هامش أحمر على اليمين */
+  ctx.fillStyle = E.rgba('#C0392B', 0.5);
+  ctx.fillRect(W - Math.round(m * 0.62), Math.round(H * 0.16), 3, H - S.stripH - Math.round(H * 0.16));
+
+  /* رأس الصفحة */
+  ctx.fillStyle = c1; ctx.fillRect(0, 0, W, Math.round(H * 0.135));
+  ctx.fillStyle = A; ctx.fillRect(0, Math.round(H * 0.135), W, 12);
+  ART.row(ctx, ['pencil', 'ruler', 'book'], m + 120, Math.round(H * 0.068), 40, 26, E.rgba(E.on(c1), 0.9), { sw: 1.9 });
+  E.identity(ctx, D, {
+    x: W - m, y: Math.round(H * 0.030), size: Math.round(H * 0.055), align: 'right',
+    color: E.on(c1), color2: c1, monoFill: A, monoInk: E.on(A), nameSize: Math.round(H * 0.026)
+  });
+
+  /* ستيكر مائل */
+  var stW = Math.round(W * 0.46), stH = Math.round(H * 0.078);
+  ctx.save();
+  ctx.translate(W - m - stW / 2, Math.round(H * 0.196));
+  ctx.rotate(-0.045);
+  E.rrPath(ctx, -stW / 2, -stH / 2, stW, stH, stH * 0.28);
+  ctx.fillStyle = gold; ctx.fill();
+  E.text(ctx, {
+    t: 'عودة المدارس', x: 0, y: 0, vAlign: 'middle', size: Math.round(stH * 0.46), w: 900,
+    f: 'Cairo', color: E.on(gold), align: 'center'
+  });
+  ctx.restore();
+
+  E.para(ctx, {
+    t: D.headline || 'كل مستلزمات المدرسة', x: W - m, y: Math.round(H * 0.272), maxW: W - 2 * m - Math.round(W * 0.245),
+    size: Math.round(H * 0.062), min: 40, maxLines: 2, lh: 1.24, w: 900, f: 'Cairo',
+    color: ink, align: 'right', vAlign: 'top', balance: true
+  });
+
+  /* صفوف الأدوات بخط منقّط */
+  var items = parseMenu(D.rows);
+  var top = Math.round(H * 0.40), rowsN = 0, i;
+  for (i = 0; i < items.length; i++) if (items[i].kind === 'item') rowsN++;
+  var bl = lines(D.sub);
+  var slots = rowsN || bl.length;
+  var avail = H - S.stripH - Math.round(H * 0.175) - top;
+  var rowH = slots ? Math.min(Math.round(avail / Math.max(slots, 1)), Math.round(H * 0.075)) : step;
+  var fs = Math.max(20, Math.round(rowH * 0.46));
+
+  var rowI = 0;
+  if (rowsN) {
+    var cy = top;
+    for (i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.kind === 'section') continue;
+      E.setFont(ctx, { f: 'Cairo', w: 700, s: fs });
+      var nm = E.bidi(E.numeric(it.name, D.digits));
+      var pt = E.bidi(E.numeric(it.price, D.digits));
+      ctx.save();
+      ctx.fillStyle = ink; ctx.textAlign = 'right'; ctx.direction = 'rtl';
+      ctx.fillText(nm, W - m, cy + rowH * 0.62);
+      var nw = ctx.measureText(nm).width;
+      E.setFont(ctx, { f: 'Cairo', w: 900, s: fs });
+      ctx.fillStyle = gold; ctx.textAlign = 'left';
+      ctx.fillText(pt, m, cy + rowH * 0.62);
+      var pw2 = ctx.measureText(pt).width;
+      E.leader(ctx, W - m - nw - fs * 0.7, m + pw2 + fs * 0.7, cy + rowH * 0.46, E.rgba(ink, 0.35), 3, fs * 0.42);
+
+      ctx.restore();
+      rowI++;
+      cy += rowH;
+    }
+  } else {
+    bl.slice(0, 5).forEach(function (b, k) {
+      E.text(ctx, {
+        t: b, x: W - m, y: top + k * rowH + rowH * 0.5, vAlign: 'middle', size: fs, w: 700,
+        f: 'Cairo', color: ink, align: 'right'
+      });
+    });
+  }
+
+  /* ديسك الخصم */
+  if (D.extra) {
+    var br = Math.round(W * 0.100), bx = m + br + Math.round(W * 0.012), byy = Math.round(H * 0.318);
+    E.burst(ctx, bx, byy, br, 18, gold, 1, 0.80);
+    E.text(ctx, {
+      t: E.numeric(D.extra, D.digits), x: bx, y: byy - br * 0.10, vAlign: 'middle',
+      size: Math.round(br * 0.62), w: 900, f: 'Cairo', color: E.on(gold), align: 'center'
+    });
+    E.text(ctx, {
+      t: 'خصم', x: bx, y: byy + br * 0.42, vAlign: 'middle', size: Math.round(br * 0.30),
+      w: 700, f: 'Cairo', color: E.on(gold), align: 'center'
+    });
+  }
+  if (D.phone) {
+    E.text(ctx, {
+      t: E.numeric(D.phone, D.digits), x: W - m, y: H - S.stripH - Math.round(H * 0.075),
+      vAlign: 'middle', size: Math.round(H * 0.038), w: 900, f: 'Cairo', color: c1, align: 'right'
+    });
+  }
+  if (D.address) {
+    E.text(ctx, {
+      t: D.address, x: W - m, y: H - S.stripH - Math.round(H * 0.038), vAlign: 'middle',
+      size: Math.round(H * 0.021), w: 600, f: 'Cairo', color: E.rgba(ink, 0.7), align: 'right'
+    });
+  }
+  E.strip(ctx, S, D, { bg: E.rgba(c1, 0.08), color: E.rgba(ink, 0.55) });
+}
+
+  var LIST = [
+    {
+      id: 'offer', name: 'عرض وخصم', hint: 'رقم كبير يشد العين',
+      fields: {
+        extra: { label: 'نسبة الخصم (رقم)', ph: '50' },
+        headline: { label: 'العرض في سطر', ph: 'على كل المنتجات' },
+        sub: { label: 'سطر صغير تحته', ph: 'لفترة محدودة' }
+      },
+      draw: drawOffer
+    },
+    {
+      id: 'occasion', name: 'عيد ومناسبة', hint: 'خط عربي مزخرف',
+      fields: {
+        extra: { label: 'المناسبة', ph: 'عيد الفطر' },
+        headline: { label: 'التهنئة', ph: 'كل عام وأنتم بخير' },
+        sub: { label: 'سطر تحت التهنئة', ph: 'خصم 20% على علب الحلويات' }
+      },
+      draw: drawOccasion
+    },
+    {
+      id: 'baby', name: 'مولود جديد', hint: 'هادي وفاتح',
+      fields: {
+        extra: { label: 'اسم البيبي', ph: 'يوسف' },
+        headline: { label: 'الخبر', ph: 'مبروك المولود الجديد' },
+        sub: { label: 'دعوة صغيرة', ph: 'ربنا يجعله من الصالحين' }
+      },
+      draw: drawBaby
+    },
+    {
+      id: 'opening', name: 'افتتاح', hint: 'فخم وكبير',
+      fields: {
+        extra: { label: 'تاريخ الافتتاح', ph: 'الجمعة 12 ديسمبر' },
+        headline: { label: 'سطر عن الافتتاح', ph: 'فرعنا الجديد في سيدي جابر' },
+        sub: { label: 'سطر صغير (اختياري)', ph: '' }
+      },
+      draw: drawOpening
+    },
+    {
+      id: 'delivery', name: 'توصيل وأوردرات', hint: 'المميزات والتليفون',
+      fields: {
+        extra: { label: 'وقت التوصيل', ph: 'من 10 ص لـ 12 بالليل' },
+        headline: { label: 'العنوان الكبير', ph: 'توصيل لحد باب البيت' },
+        sub: { label: 'المميزات — كل ميزة في سطر', ph: 'بنجهز طلبك في 20 دقيقة\nتوصيل لكل مناطق الإسكندرية\nالدفع كاش أو محفظة', multi: true }
+      },
+      draw: drawDelivery
+    },
+    {
+      id: 'jobs', name: 'وظائف ومطلوب', hint: 'واضح ومنظم',
+      fields: {
+        extra: { label: 'مكان العمل / التفاصيل', ph: 'سيدي بشر — دوام كامل' },
+        headline: { label: 'الوظيفة', ph: 'كاشير ومندوب توصيل' },
+        sub: { label: 'المطلوب — كل بند في سطر', ph: 'كاشير خبرة سنة على الأقل\nمندوب توصيل برخصة\nعامل مخبز', multi: true }
+      },
+      draw: drawJobs
+    },
+    {
+      id: 'menu', name: 'منيو', hint: 'أصناف وأسعار بخط منقّط', sizes: ['post', 'story'], photo: true,
+      fields: {
+        headline: { label: 'عنوان المنيو', ph: 'قايمة الأكل' },
+        sub: { label: 'سطر تحت العنوان (اختياري)', ph: 'كل الأصناف متوفرة طول اليوم' },
+        rows: { label: 'الأصناف — قسم في سطر، وصنف بسعره: الاسم - السعر', multi: true, big: true, ph: 'المشويات\nكفتة - 120\nكباب - 150\nالحلويات\nأم علي - 45' }
+      },
+      draw: drawMenu
+    },
+    {
+      id: 'pricelist', name: 'قائمة أسعار', hint: 'عمودين وأسعار واضحة', sizes: ['post', 'story'],
+      fields: {
+        headline: { label: 'عنوان القائمة', ph: 'قائمة الأسعار' },
+        rows: { label: 'الأصناف — قسم في سطر، وصنف بسعره: الاسم - السعر', multi: true, big: true, ph: 'العروض\nزيت ١ لتر - 65\nسكر ١ كيلو - 32\nأرز ١ كيلو - 28' }
+      },
+      draw: drawPriceList
+    },
+    {
+      id: 'sign', name: 'لافتة المحل', hint: 'مقاس عريض ١٨٠٠×٦٠٠', sizes: ['sign'],
+      fields: {
+        headline: { label: 'سطر تحت اسم المحل', ph: 'بقالة ومستلزمات البيت' }
+      },
+      draw: drawSign
+    },
+    {
+      id: 'rollup', name: 'رول أب', hint: 'مقاس ٨٥×٢٠٠ سم', sizes: ['rollup'], photo: true,
+      fields: {
+        headline: { label: 'العنوان الكبير', ph: 'عرض الافتتاح' },
+        sub: { label: 'المميزات — كل ميزة في سطر', multi: true, ph: 'خصم ٢٥٪ على أول أوردر\nتوصيل مجاني\nهدية مع كل طلب' }
+      },
+      draw: drawRollup
+    },
+    {
+      id: 'ramadan', name: 'رمضان', hint: 'قوس محراب وفوانيس', sizes: ['post', 'story'],
+      fields: {
+        headline: { label: 'التهنئة', ph: 'رمضان كريم' },
+        extra: { label: 'العرض في سطر قصير', ph: 'خصم ٢٠٪ على الحلويات' },
+        sub: { label: 'سطور تحت العرض', multi: true, ph: 'سحور من ١٢ لـ ٤\nحلويات رمضان طازة كل يوم\nتوصيل لحد البيت' }
+      },
+      draw: drawRamadan
+    },
+    {
+      id: 'adha', name: 'عيد الأضحى', hint: 'ميدالية وبلوك جانبي', sizes: ['post', 'story'],
+      fields: {
+        headline: { label: 'التهنئة', ph: 'عيد أضحى مبارك' },
+        extra: { label: 'سطر صغير فوق التهنئة', ph: 'كل عام وأنتم بخير' },
+        sub: { label: 'سطور العرض', multi: true, ph: 'لحمة بلدي طازة\nتجهيز الذبايح مجانًا\nتوصيل لكل المناطق' }
+      },
+      draw: drawAdha
+    },
+    {
+      id: 'school', name: 'عودة المدارس', hint: 'ورق مسطّر وستيكر', sizes: ['post', 'story'],
+      fields: {
+        headline: { label: 'العنوان', ph: 'كل مستلزمات المدرسة' },
+        extra: { label: 'رقم الخصم (يظهر في دايرة)', ph: '٢٥٪' },
+        rows: { label: 'الأدوات والأسعار — الاسم - السعر', multi: true, big: true, ph: 'كشكول ٦٠ ورقة - 35\nشنطة مدرسية - 240\nعلبة ألوان - 60\nمقلمة - 45' },
+        sub: { label: 'أو سطور من غير أسعار', multi: true, ph: '' }
+      },
+      draw: drawSchool
+    }
+  ];
+
+  var SIZES = {
+    post: { w: 1080, h: 1350, label: 'بوست فيسبوك', dim: '1080×1350' },
+    story: { w: 1080, h: 1920, label: 'ستوري', dim: '1080×1920' },
+    sign: { w: 1800, h: 600, label: 'لافتة المحل', dim: '1800×600', mf: 0.045 },
+    rollup: { w: 1080, h: 2541, label: 'رول أب', dim: '1080×2541', mf: 0.085 }
+  };
+
+  function render(canvas, data) {
+    var sz = SIZES[data.size] || SIZES.post;
+    if (canvas.width !== sz.w || canvas.height !== sz.h) { canvas.width = sz.w; canvas.height = sz.h; }
+    var ctx = canvas.getContext('2d');
+    ctx.save();
+    ctx.clearRect(0, 0, sz.w, sz.h);
+    ctx.textBaseline = 'alphabetic';
+    ctx.direction = 'rtl';
+    var S = surface(sz.w, sz.h, data.strip, sz.mf);
+    var tpl = LIST.filter(function (t) { return t.id === data.template; })[0] || LIST[0];
+    tpl.draw(ctx, S, data);
+    ctx.restore();
+    return canvas;
+  }
+
+  return { LIST: LIST, SIZES: SIZES, render: render, surface: surface };
+})();
+
+</script>
+<script>
+/* js/samples.js */
+/* بيانات تجريبية واقعية — بتستخدم في المعاينة وفي توليد الصور */
+window.SAMPLES = {
+  offer: {
+    shop: 'سوبر ماركت الأمانة', extra: '50', headline: 'على كل المنتجات',
+    sub: 'لفترة محدودة — لغاية آخر الشهر', phone: '0100 123 4567',
+    address: 'شارع فوزي معاذ — سموحة، الإسكندرية', c1: '#0F3D2E', c2: '#E0B347'
+  },
+  occasion: {
+    shop: 'حلويات الشرق', extra: 'عيد الفطر', headline: 'كل عام وأنتم بخير',
+    sub: 'خصم 20% على علب الحلويات لغاية تالت يوم العيد', phone: '0122 889 4400',
+    address: 'شارع صفية زغلول — محرم بك', c1: '#0B2A4A', c2: '#C9A227'
+  },
+  baby: {
+    shop: 'دار الأميرات', extra: 'يوسف', headline: 'مبروك المولود الجديد',
+    sub: 'ربنا يجعله من الصالحين ويبارك لكم فيه', phone: '0111 456 7788',
+    address: 'سيدي بشر — الإسكندرية', c1: '#6B8CA8', c2: '#C98B8B'
+  },
+  opening: {
+    shop: 'كافيه 90', extra: 'الجمعة 12 ديسمبر', headline: 'فرعنا الجديد في سيدي جابر',
+    sub: '', phone: '0106 900 0190', address: 'شارع مصطفى كامل — سيدي جابر',
+    c1: '#171614', c2: '#D9542B'
+  },
+  delivery: {
+    shop: 'مطعم بيت الكشري', extra: 'من 10 ص لـ 12 بالليل', headline: 'توصيل لحد باب البيت',
+    sub: 'بنجهز طلبك في 20 دقيقة\nتوصيل لكل مناطق الإسكندرية\nالدفع كاش أو محفظة',
+    phone: '0109 331 2020', address: 'العجمي — البيطاش', c1: '#8C2F26', c2: '#E8A33D'
+  },
+  jobs: {
+    shop: 'مخبز الحرمين', extra: 'سيدي بشر — دوام كامل', headline: 'كاشير ومندوب توصيل',
+    sub: 'كاشير خبرة سنة على الأقل\nمندوب توصيل برخصة\nعامل مخبز',
+    phone: '0122 555 7788', address: '', c1: '#123C63', c2: '#E0A33A'
+  }
+  ,
+  menu: {
+    shop: 'مطعم أبو طارق', headline: 'قايمة الأكل', sub: 'كل الأصناف متوفرة طول اليوم',
+    rows: 'المشويات\nكفتة مشوية - 120\nكباب وكفتة - 150\nفراخ مشوية - 110\nالطواجن\nطاجن بامية باللحمة - 95\nطاجن كوارع - 130\nالحلويات\nأم علي - 45\nرقاق باللبن - 40',
+    phone: '0100 554 7788', address: 'شارع جمال عبد الناصر — سموحة', c1: '#2E1A12', c2: '#D99A3B'
+  },
+  pricelist: {
+    shop: 'سوبر ماركت النور', headline: 'قائمة الأسعار',
+    rows: 'عروض الأسبوع\nزيت عافية ١ لتر - 65\nسكر ١ كيلو - 32\nأرز مصري ١ كيلو - 28\nمكرونة ٤٠٠ جم - 12\nالبقالة\nشاي العروسة ٢٥٠ جم - 38\nنسكافيه ١٠٠ جم - 55\nجبنة رومي ١ كيلو - 240',
+    phone: '0122 100 3344', address: 'شارع ٤٥ — العجمي', c1: '#123C63', c2: '#E0A33A'
+  },
+  sign: {
+    shop: 'صيدلية العائلة', headline: 'خدمة ٢٤ ساعة — توصيل لكل المناطق',
+    phone: '0106 700 1122', address: '', c1: '#0B3B63', c2: '#35B37E'
+  },
+  rollup: {
+    shop: 'جيم باور', headline: 'عرض الافتتاح', sub: 'شهر مجاني مع الاشتراك السنوي\nمدرب خاص مع كل اشتراك\nساونا وبخار مجانًا',
+    phone: '0111 220 4455', address: 'شارع فوزي معاذ — سموحة', c1: '#171614', c2: '#E0452B'
+  },
+  ramadan: {
+    shop: 'حلويات الشرق', headline: 'رمضان كريم', extra: 'خصم ٢٠٪ على الحلويات',
+    sub: 'سحور من ١٢ لـ ٤\nحلويات رمضان طازة كل يوم\nتوصيل لحد البيت',
+    phone: '0122 889 4400', address: '', c1: '#0E2A3A', c2: '#D9B15C'
+  },
+  adha: {
+    shop: 'جزارة الحرمين', headline: 'عيد أضحى مبارك', extra: 'كل عام وأنتم بخير',
+    sub: 'لحمة بلدي طازة\nتجهيز الذبايح مجانًا\nتوصيل لكل المناطق',
+    phone: '0100 776 3311', address: 'سوق باب شرقي', c1: '#5A1F1B', c2: '#D8A24A'
+  },
+  school: {
+    shop: 'مكتبة النور', headline: 'كل مستلزمات المدرسة', extra: '٢٥٪',
+    rows: 'كشكول ٦٠ ورقة - 35\nشنطة مدرسية - 240\nعلبة ألوان - 60\nمقلمة - 45\nكراسة رسم - 30',
+    sub: '', phone: '0106 332 8899', address: 'شارع ٤٥ — العجمي', c1: '#1B3A5C', c2: '#E8A33D'
+  }
+};
+
+</script>
+<script>
+/* js/app.js */
+/* ===== بوستر شوب — التطبيق ===== */
+(function () {
+  'use strict';
+  var E = window.Eng, TPL = window.TPL;
+  var KEY = 'poster-shop-v1';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var state = {
+    template: 'offer', size: 'post', shop: '', phone: '', address: '',
+    headline: '', extra: '', sub: '', rows: '',
+    c1: '#0F3D2E', c2: '#E0B347', digits: 'latin', strip: true,
+    stripText: 'اتعمل بـ Qamar Art Work', logo: null
+  };
+  var logoImg = null, photoImg = null;
+
+  var PALETTES = [
+    ['#0F3D2E', '#E0B347'], ['#8C2F26', '#E8A33D'], ['#123C63', '#E0A33A'],
+    ['#171614', '#D9542B'], ['#0B2A4A', '#C9A227'], ['#5B2A6E', '#E9A6C0'],
+    ['#1F5C4A', '#F2E4C9'], ['#C1121F', '#F4E9D8']
+  ];
+
+  var canvas = $('poster');
+  var off = document.createElement('canvas');
+  var pending = null;
+
+  /* ---------- رسم ---------- */
+  function data() {
+    return {
+      template: state.template, size: state.size, shop: state.shop, phone: state.phone,
+      address: state.address, headline: state.headline, extra: state.extra, sub: state.sub,
+      c1: state.c1, c2: state.c2, digits: state.digits, strip: state.strip,
+      stripText: state.stripText, logo: logoImg, photo: photoImg, rows: state.rows
+    };
+  }
+  function draw() {
+    pending = null;
+    TPL.render(canvas, data());
+  }
+  function drawSoon(ms) {
+    if (pending) clearTimeout(pending);
+    pending = setTimeout(draw, ms == null ? 70 : ms);
+  }
+
+  /* ---------- حفظ ---------- */
+  function save() {
+    var o = {};
+    Object.keys(state).forEach(function (k) { if (k !== 'logo') o[k] = state[k]; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { }
+  }
+  function load() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || '{}');
+      Object.keys(o).forEach(function (k) { if (k in state) state[k] = o[k]; });
+    } catch (e) { }
+  }
+
+  /* ---------- القوالب ---------- */
+  function buildTpls() {
+    var box = $('tpls');
+    box.innerHTML = '';
+    TPL.LIST.forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tpl' + (t.id === state.template ? ' on' : '');
+      b.setAttribute('data-id', t.id);
+      var cv = document.createElement('canvas');
+      b.appendChild(cv);
+      var sp = document.createElement('span');
+      sp.textContent = t.name;
+      b.appendChild(sp);
+      b.addEventListener('click', function () {
+        state.template = t.id;
+        Array.prototype.forEach.call(box.children, function (c) { c.classList.remove('on'); });
+        b.classList.add('on');
+        buildFields(); buildSizes(); syncPhotoUI();
+        draw(); save();
+      });
+      box.appendChild(b);
+      /* الصورة المصغرة ببيانات المثال عشان تبين شخصية القالب */
+      var sample = window.SAMPLES[t.id];
+      TPL.render(off, {
+        template: t.id, size: 'post', shop: sample.shop, extra: sample.extra,
+        headline: sample.headline, sub: sample.sub, phone: sample.phone,
+        address: sample.address, c1: sample.c1, c2: sample.c2, digits: 'latin',
+        strip: false, stripText: '', logo: null, photo: null, rows: sample.rows || ''
+      });
+      var w = 84, h = Math.round(84 * 1350 / 1080);
+      cv.width = w * 2; cv.height = h * 2;
+      cv.style.height = h + 'px';
+      var c = cv.getContext('2d');
+      c.drawImage(off, 0, 0, w * 2, h * 2);
+    });
+  }
+
+  /* ---------- الحقول ---------- */
+  function buildFields() {
+    var tpl = TPL.LIST.filter(function (t) { return t.id === state.template; })[0];
+    $('tplName').textContent = 'كلام البوست — ' + tpl.name;
+    var box = $('tplFields');
+    box.innerHTML = '';
+    ['extra', 'headline', 'sub', 'rows'].forEach(function (key) {
+      var f = tpl.fields[key];
+      if (!f) return;
+      var lab = document.createElement('label');
+      lab.className = 'field';
+      var sp = document.createElement('span');
+      sp.textContent = f.label;
+      lab.appendChild(sp);
+      var inp;
+      if (f.multi) {
+        inp = document.createElement('textarea');
+        inp.rows = f.big ? 8 : 3;
+        inp.dir = 'rtl';
+      } else {
+        inp = document.createElement('input');
+        inp.type = 'text';
+        inp.maxLength = 70;
+      }
+      inp.placeholder = f.ph || '';
+      inp.value = state[key] || '';
+      inp.addEventListener('input', function () {
+        state[key] = inp.value;
+        drawSoon(60); save();
+      });
+      lab.appendChild(inp);
+      box.appendChild(lab);
+    });
+  }
+
+  /* ---------- الألوان ---------- */
+  function buildPalettes() {
+    var box = $('palettes');
+    PALETTES.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.title = p[0] + ' / ' + p[1];
+      b.innerHTML = '<i style="background:' + p[0] + '"></i><i style="background:' + p[1] + '"></i>';
+      b.addEventListener('click', function () {
+        state.c1 = p[0]; state.c2 = p[1];
+        $('f-c1').value = p[0]; $('f-c2').value = p[1];
+        draw(); save();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- المقاسات المتاحة للقالب ---------- */
+  function tplOf(id) {
+    return TPL.LIST.filter(function (t) { return t.id === id; })[0] || TPL.LIST[0];
+  }
+  function buildSizes() {
+    var t = tplOf(state.template);
+    var list = t.sizes || ['post', 'story'];
+    if (list.indexOf(state.size) === -1) state.size = list[0];
+    var box = $('sizes');
+    box.innerHTML = '';
+    list.forEach(function (k) {
+      var sz = TPL.SIZES[k];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('data-size', k);
+      b.innerHTML = sz.label + ' <span dir="ltr" style="display:inline-block">' + sz.dim + '</span>';
+      if (k === state.size) b.className = 'on';
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- صورة المنتج ---------- */
+  function readPhoto(file) {
+    if (!file) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        photoImg = img;
+        $('photoLabel').textContent = 'الصورة اتحمّلت ✓';
+        draw(); save();
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  }
+
+  /* ---------- اللوجو ---------- */
+  function readLogo(file) {
+    if (!file) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        logoImg = img;
+        $('logoLabel').textContent = 'اللوجو اتحمّل ✓';
+        draw(); save();
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  }
+
+  /* ---------- تصدير ---------- */
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(t._h);
+    t._h = setTimeout(function () { t.classList.remove('on'); }, 2600);
+  }
+  function fname() {
+    return 'poster-' + state.template + '-' + canvas.width + 'x' + canvas.height + '.png';
+  }
+  function isIOS() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+
+  function savePNG() {
+    draw();
+    canvas.toBlob(function (blob) {
+      if (!blob) { toast('مش عارف أحفظ الصورة، جرّب تاني'); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = fname();
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 8000);
+      toast('الصورة نزلت — \u2066' + canvas.width + '×' + canvas.height + '\u2069');
+    }, 'image/png');
+  }
+
+  function sharePNG() {
+    draw();
+    canvas.toBlob(function (blob) {
+      if (!blob) { toast('جرّب «نزّل الصورة»'); return; }
+      var file = new File([blob], fname(), { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: 'بوست المحل' }).catch(function () { });
+      } else if (isIOS()) {
+        var url = URL.createObjectURL(blob);
+        window.open(url, '_blank');
+        $('iosHint').hidden = false;
+      } else {
+        savePNG();
+      }
+    }, 'image/png');
+  }
+
+  /* ---------- ربط ---------- */
+  function bind() {
+    $('f-shop').addEventListener('input', function () { state.shop = this.value; drawSoon(60); save(); });
+    $('f-phone').addEventListener('input', function () { state.phone = this.value; drawSoon(60); save(); });
+    $('f-address').addEventListener('input', function () { state.address = this.value; drawSoon(60); save(); });
+    $('f-stripText').addEventListener('input', function () { state.stripText = this.value; drawSoon(60); save(); });
+    $('f-c1').addEventListener('input', function () { state.c1 = this.value; draw(); save(); });
+    $('f-c2').addEventListener('input', function () { state.c2 = this.value; draw(); save(); });
+    $('f-logo').addEventListener('change', function () { readLogo(this.files[0]); });
+    $('f-strip').addEventListener('change', function () {
+      state.strip = this.checked;
+      $('stripTextBox').style.display = this.checked ? '' : 'none';
+      draw(); save();
+    });
+    $('f-photo').addEventListener('change', function () { readPhoto(this.files[0]); });
+    $('btnNoPhoto').addEventListener('click', function () {
+      photoImg = null; $('f-photo').value = '';
+      $('photoLabel').textContent = 'ارفع صورة المنتج';
+      draw(); save();
+    });
+    $('btnNoLogo').addEventListener('click', function () {
+      logoImg = null; $('f-logo').value = '';
+      $('logoLabel').textContent = 'ارفع لوجو المحل';
+      draw(); save();
+    });
+    $('sizes').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      state.size = b.getAttribute('data-size');
+      Array.prototype.forEach.call(this.children, function (c) { c.classList.remove('on'); });
+      b.classList.add('on');
+      draw(); save();
+    });
+    $('digits').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      state.digits = b.getAttribute('data-digits');
+      Array.prototype.forEach.call(this.children, function (c) { c.classList.remove('on'); });
+      b.classList.add('on');
+      draw(); save();
+    });
+    $('btnSample').addEventListener('click', function () {
+      var s = window.SAMPLES[state.template];
+      state.shop = s.shop; state.phone = s.phone; state.address = s.address;
+      state.headline = s.headline; state.extra = s.extra; state.sub = s.sub;
+      if (s.rows) state.rows = s.rows;
+      state.c1 = s.c1; state.c2 = s.c2;
+      syncForm(); buildFields(); draw(); save();
+      toast('مثال جاهز — عدّل عليه براحتك');
+    });
+    $('btnSave').addEventListener('click', savePNG);
+    $('btnShare').addEventListener('click', sharePNG);
+    $('iosClose').addEventListener('click', function () { $('iosHint').hidden = true; });
+  }
+
+  function syncPhotoUI() {
+    var t = tplOf(state.template);
+    var box = $('photoBlock');
+    if (box) box.style.display = t.photo ? '' : 'none';
+  }
+
+  function syncForm() {
+    $('f-shop').value = state.shop || '';
+    $('f-phone').value = state.phone || '';
+    $('f-address').value = state.address || '';
+    $('f-c1').value = state.c1;
+    $('f-c2').value = state.c2;
+    $('f-strip').checked = !!state.strip;
+    $('f-stripText').value = state.stripText || '';
+    $('stripTextBox').style.display = state.strip ? '' : 'none';
+    Array.prototype.forEach.call($('sizes').children, function (c) {
+      c.classList.toggle('on', c.getAttribute('data-size') === state.size);
+    });
+    Array.prototype.forEach.call($('digits').children, function (c) {
+      c.classList.toggle('on', c.getAttribute('data-digits') === state.digits);
+    });
+  }
+
+  /* ---------- تشغيل ---------- */
+  var firstRun = !localStorage.getItem(KEY);
+  load();
+  if (firstRun) {
+    var d = window.SAMPLES.offer;
+    state.shop = d.shop; state.phone = d.phone; state.address = d.address;
+    state.headline = d.headline; state.extra = d.extra; state.sub = d.sub;
+    state.c1 = d.c1; state.c2 = d.c2;
+  }
+  syncForm();
+  bind();
+  buildPalettes();
+  E.loadFonts().then(function () {
+    buildSizes();
+    buildTpls();
+    buildFields();
+    syncPhotoUI();
+    draw();
+    document.body.classList.add('ready');
+  });
+})();
+
+</script>
 </body>
 </html>
