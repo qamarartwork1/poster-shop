@@ -160,11 +160,13 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
 
 .bar{
   position:fixed;inset-inline:0;bottom:0;z-index:30;
-  display:flex;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+  display:flex;flex-wrap:wrap;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
   background:rgba(246,245,242,.94);backdrop-filter:blur(10px);
   border-top:1px solid var(--line);
   max-width:560px;margin:0 auto;
 }
+.bar .primary{flex:1 1 100%}
+.bar .ghost{flex:1}
 .primary{
   flex:1;border:none;border-radius:14px;padding:15px;font-size:15.5px;font-weight:800;
   background:var(--brand);color:#fff;cursor:pointer;
@@ -271,7 +273,7 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
         </label>
         <button class="ghost small" id="btnNoPhoto" type="button">شيل الصورة</button>
       </div>
-      <p class="hint">القالب ده فيه مكان لصورة منتجك. من غير صورة هيفضل إطار فاضي مكتوب عليه مكان الصورة.</p>
+      <p class="hint">القالب ده فيه مكان لصورة منتجك أو المحل. من غير صورة هيفضل إطار فاضي مكتوب عليه مكان الصورة، وفي قوالب الصورة بتتحط خلفية غامقة تحت الكلام.</p>
     </div>
 
     <div class="colors">
@@ -311,6 +313,7 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
 
 <div class="bar">
   <button class="primary" id="btnSave" type="button">نزّل الصورة</button>
+  <button class="ghost" id="btnSaveAll" type="button">كل المقاسات</button>
   <button class="ghost" id="btnShare" type="button">مشاركة</button>
 </div>
 
@@ -320,6 +323,70 @@ main{max-width:560px;margin:0 auto;padding:0 14px}
   <button type="button" class="primary" id="iosClose">تمام</button>
 </div>
 
+<script>
+/* js/zip.js */
+/* ============================================================
+   زيبر صغير: بيجمع الصور في ملف واحد من غير أي مكتبة خارجية
+   طريقة STORE (من غير ضغط) — أسرع وحجمة معقول للـ PNG
+   ============================================================ */
+window.ZIP = (function () {
+  var TABLE = (function () {
+    var t = new Uint32Array(256);
+    for (var i = 0; i < 256; i++) {
+      var c = i;
+      for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[i] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    var c = 0xFFFFFFFF;
+    for (var i = 0; i < bytes.length; i++) c = TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function u16(n) { return [n & 255, (n >>> 8) & 255]; }
+  function u32(n) { return [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]; }
+  function bytesOf(arr) { return new Uint8Array(arr); }
+
+  function make(files) {
+    var d = new Date();
+    var time = ((d.getHours() << 11) | (d.getMinutes() << 5) | Math.floor(d.getSeconds() / 2)) & 0xFFFF;
+    var date = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+    var enc = new TextEncoder();
+    var parts = [], central = [], offset = 0, centralLen = 0;
+
+    files.forEach(function (f) {
+      var name = enc.encode(f.name);
+      var crc = crc32(f.bytes);
+      var local = bytesOf([].concat(
+        u32(0x04034b50), u16(20), u16(0x0800), u16(0), u16(time), u16(date),
+        u32(crc), u32(f.bytes.length), u32(f.bytes.length),
+        u16(name.length), u16(0)
+      ));
+      parts.push(local, name, f.bytes);
+
+      var cen = bytesOf([].concat(
+        u32(0x02014b50), u16(20), u16(20), u16(0x0800), u16(0), u16(time), u16(date),
+        u32(crc), u32(f.bytes.length), u32(f.bytes.length),
+        u16(name.length), u16(0), u16(0), u16(0), u16(0), u32(0), u32(offset)
+      ));
+      central.push(cen, name);
+      centralLen += cen.length + name.length;
+      offset += local.length + name.length + f.bytes.length;
+    });
+
+    var end = bytesOf([].concat(
+      u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length),
+      u32(centralLen), u32(offset), u16(0)
+    ));
+    return new Blob(parts.concat(central, [end]), { type: 'application/zip' });
+  }
+
+  return { make: make, crc32: crc32 };
+})();
+
+</script>
 <script>
 /* js/engine.js */
 /* ============================================================
@@ -1089,6 +1156,34 @@ window.ART = (function () {
   }
 
   /* قاموس مفردات كل قالب: أيقونات النوع + الزخرفة */
+  /* شبكة صلبان صغيرة — زخرفة الصيدلية */
+  function plusGrid(ctx, x, y, w, h, color, gap) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    var s = gap * 0.15;
+    for (var yy = y + gap * 0.5; yy < y + h; yy += gap) {
+      for (var xx = x + gap * 0.5; xx < x + w; xx += gap) {
+        ctx.beginPath();
+        ctx.moveTo(xx - s, yy); ctx.lineTo(xx + s, yy);
+        ctx.moveTo(xx, yy - s); ctx.lineTo(xx, yy + s);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  /* حلقات قهوة — زخرفة الكافيه */
+  function rings(ctx, cx, cy, r, color, count, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha == null ? 1 : alpha;
+    ctx.strokeStyle = color;
+    for (var i = 0; i < (count || 4); i++) {
+      ctx.lineWidth = 2 + i * 0.7;
+      ctx.beginPath(); ctx.arc(cx, cy, r * (1 - i * 0.17), 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   var VOCAB = {
     offer: { icons: ['tag', 'percent', 'cart'], orn: 'stripes' },
     occasion: { icons: ['crescent', 'star', 'lantern'], orn: 'arabesque' },
@@ -1102,13 +1197,16 @@ window.ART = (function () {
     rollup: { icons: ['check', 'truck', 'gift'], orn: 'corners' },
     ramadan: { icons: ['lantern', 'crescent', 'star'], orn: 'arabesque' },
     adha: { icons: ['star', 'tag', 'spark'], orn: 'corners' },
-    school: { icons: ['pencil', 'ruler', 'book'], orn: 'none' }
+    school: { icons: ['pencil', 'ruler', 'book'], orn: 'none' },
+    pharmacy: { icons: ['cross', 'capsule', 'clock'], orn: 'plusGrid' },
+    cafe: { icons: ['cup', 'bean', 'cake'], orn: 'rings' }
   };
 
   return {
     icon: icon, row: row, ICONS: ICONS, VOCAB: VOCAB,
     stripes: stripes, dotsGrid: dotsGrid, corners: corners, confetti: confetti,
-    dashedPath: dashedPath, hatch: hatch, grid: grid, arabesque: arabesque, waves: waves
+    dashedPath: dashedPath, hatch: hatch, grid: grid, arabesque: arabesque, waves: waves,
+    plusGrid: plusGrid, rings: rings
   };
 })();
 
@@ -1154,6 +1252,10 @@ window.TPL = (function () {
     var paperTop = bandH, paperBot = H - S.stripH;
 
     ctx.fillStyle = c1; ctx.fillRect(0, 0, W, H);
+    if (D.photo) {
+      E.photoFrame(ctx, D.photo, 0, 0, W, paperTop, { radius: 0 });
+      ctx.fillStyle = E.rgba(c1, 0.80); ctx.fillRect(0, 0, W, paperTop);
+    }
     ART.stripes(ctx, 0, 0, W, paperTop, P.A, 0.085, Math.round(W * 0.05));
 
     ctx.fillStyle = P.paper; ctx.fillRect(0, paperTop, W, H - paperTop);
@@ -1248,6 +1350,10 @@ window.TPL = (function () {
     var cx = W / 2;
 
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    if (D.photo) {
+      E.photoFrame(ctx, D.photo, 0, 0, W, H, { radius: 0 });
+      ctx.fillStyle = E.rgba(bg, 0.87); ctx.fillRect(0, 0, W, H);
+    }
     ART.corners(ctx, 80, 80, W - 160, H - 160, E.rgba(P.A, 0.5), 46, 4);
     E.starLattice(ctx, W, H, gold, 0.10, Math.round(W / 7));
 
@@ -1431,6 +1537,10 @@ window.TPL = (function () {
     var heroY = Math.round(H * (S.story ? 0.215 : 0.225));
 
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    if (D.photo) {
+      E.photoFrame(ctx, D.photo, 0, 0, W, H, { radius: 0 });
+      ctx.fillStyle = E.rgba(bg, 0.84); ctx.fillRect(0, 0, W, H);
+    }
     ART.confetti(ctx, 0, 0, W, Math.round(H * 0.34), [P.A, E.on(P.P), E.rgba(P.A, 0.6)], 11);
 
     ctx.save();
@@ -2353,9 +2463,177 @@ function drawSchool(ctx, S, D) {
   E.strip(ctx, S, D, { bg: E.rgba(c1, 0.08), color: E.rgba(ink, 0.55) });
 }
 
+  /* ================= 14. صيدلية ================= */
+  function drawPharmacy(ctx, S, D) {
+    var W = S.W, H = S.H, m = S.m;
+    var P = E.palette(D), c1 = P.P, A = P.A;
+    var paper = P.paper, ink = P.ink, onP = P.onP;
+    var headH = Math.round(H * (S.story ? 0.275 : 0.29));
+
+    ctx.fillStyle = paper; ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = c1; ctx.fillRect(0, 0, W, headH);
+    ART.plusGrid(ctx, 0, 0, W, headH, E.rgba(onP, 0.09), Math.round(W * 0.115));
+    ctx.fillStyle = A; ctx.fillRect(0, headH - 10, W, 10);
+
+    var bs = Math.round(H * 0.076), bx = m, by = Math.round(H * 0.048);
+    E.rrPath(ctx, bx, by, bs, bs, Math.round(bs * 0.28));
+    ctx.fillStyle = A; ctx.fill();
+    ART.icon(ctx, 'cross', bx + bs / 2, by + bs / 2, Math.round(bs * 0.56), P.onA, { fill: true });
+
+    E.identity(ctx, D, {
+      x: W - m, y: Math.round(H * 0.046), size: 62, align: 'right',
+      color: onP, color2: A, monoFill: E.rgba(onP, 0.16), monoInk: onP,
+      monoStroke: E.rgba(onP, 0.45), nameSize: 29
+    });
+
+    if (D.extra) {
+      E.text(ctx, {
+        t: D.extra, x: W - m, y: Math.round(H * 0.132), vAlign: 'top', size: 25, w: 700,
+        f: 'Cairo', color: E.rgba(onP, 0.72), align: 'right'
+      });
+    }
+
+    E.para(ctx, {
+      t: D.headline || '', x: W - m, y: Math.round(headH * 0.58), maxW: W - 2 * m, size: 84,
+      min: 46, maxLines: 2, lh: 1.26, w: 900, f: 'Cairo', color: onP, align: 'right',
+      vAlign: 'top', balance: true
+    });
+
+    var items = lines(D.sub);
+    var pillH = Math.round(H * 0.098);
+    var pillY = H - S.stripH - Math.round(H * 0.042) - pillH;
+    var areaTop = headH + Math.round(H * 0.030);
+    var areaBot = pillY - Math.round(H * 0.075);
+    var n = Math.max(1, Math.min(items.length, 6));
+    var rowH = Math.min(Math.round(H * 0.108), Math.floor((areaBot - areaTop) / n));
+    var startY = areaTop + Math.round(((areaBot - areaTop) - rowH * n) / 2);
+    var iconS = Math.round(Math.min(H * 0.032, rowH * 0.30));
+    var tick = E.ensure(A, paper, 3.2);
+
+    var padY = Math.round(H * 0.028);
+    E.rrPath(ctx, m, startY - padY, W - 2 * m, rowH * n + padY * 2, Math.round(W * 0.028));
+    ctx.fillStyle = E.rgba(c1, 0.055); ctx.fill();
+
+    for (var i = 0; i < n; i++) {
+      var ry = startY + i * rowH, cy = ry + rowH / 2;
+      ART.icon(ctx, 'check', W - m - iconS / 2, cy, iconS, tick, { sw: 2.4 });
+      E.text(ctx, {
+        t: items[i], x: W - m - iconS - 26, y: cy, vAlign: 'middle',
+        size: Math.round(Math.min(H * 0.036, rowH * 0.40)), w: 700, f: 'Cairo',
+        color: E.rgba(ink, 0.88), align: 'right'
+      });
+      if (i < n - 1) {
+        ctx.fillStyle = E.rgba(ink, 0.10);
+        ctx.fillRect(m + Math.round(W * 0.26), ry + rowH - 1, W - 2 * m - Math.round(W * 0.26), 1);
+      }
+    }
+
+    if (D.address) {
+      E.text(ctx, {
+        t: D.address, x: W - m, y: pillY - Math.round(H * 0.034), vAlign: 'bottom', size: 24,
+        w: 600, f: 'Cairo', color: E.rgba(ink, 0.55), align: 'right'
+      });
+    }
+
+    E.rrPath(ctx, m, pillY, W - 2 * m, pillH, Math.round(pillH * 0.30));
+    ctx.fillStyle = A; ctx.fill();
+    if (D.phone) {
+      E.text(ctx, {
+        t: E.numeric(D.phone, D.digits), x: W / 2, y: pillY + pillH / 2, vAlign: 'middle',
+        size: Math.round(pillH * 0.44), w: 900, f: 'Cairo', color: P.onA, align: 'center'
+      });
+    }
+    E.strip(ctx, S, D, { bg: E.rgba(c1, 0.09), color: E.rgba(ink, 0.55) });
+  }
+
+  /* ================= 15. كافيه ومطعم ================= */
+  function drawCafe(ctx, S, D) {
+    var W = S.W, H = S.H, m = S.m;
+    var P = E.palette(D), c1 = P.P, A = P.A;
+    var onP = P.onP, cream = E.mix('#FFFFFF', A, 0.16);
+    var cx = W / 2;
+
+    ctx.fillStyle = c1; ctx.fillRect(0, 0, W, H);
+    if (D.photo) {
+      E.photoFrame(ctx, D.photo, 0, 0, W, H, { radius: 0 });
+      ctx.fillStyle = E.rgba(c1, 0.86); ctx.fillRect(0, 0, W, H);
+    }
+    ART.rings(ctx, Math.round(W * 0.14), Math.round(H * 0.115), Math.round(W * 0.31), E.rgba(A, 0.17), 4, 1);
+    ART.rings(ctx, Math.round(W * 0.90), Math.round(H * 0.90), Math.round(W * 0.27), E.rgba(A, 0.13), 3, 1);
+
+    E.identity(ctx, D, {
+      x: W - m, y: Math.round(H * 0.048), size: 64, align: 'right',
+      color: cream, color2: c1, monoFill: E.rgba(cream, 0.16), monoInk: cream,
+      monoStroke: E.rgba(cream, 0.42), nameSize: 30
+    });
+
+    var cardX = m, cardW = W - 2 * m;
+    var cardY = Math.round(H * (S.story ? 0.205 : 0.21));
+    var cardH = Math.round(H * (S.story ? 0.505 : 0.495));
+    ctx.save();
+    ctx.shadowColor = E.rgba('#000000', 0.32); ctx.shadowBlur = 42; ctx.shadowOffsetY = 14;
+    E.rrPath(ctx, cardX, cardY, cardW, cardH, Math.round(W * 0.045));
+    ctx.fillStyle = cream; ctx.fill();
+    ctx.restore();
+
+    var inkOnCard = E.ensure(c1, cream, 4.6);
+    ART.icon(ctx, 'cup', cx, cardY + Math.round(cardH * 0.145), Math.round(H * 0.060), inkOnCard, { sw: 1.9 });
+
+    if (D.extra) {
+      E.text(ctx, {
+        t: D.extra, x: cx, y: cardY + Math.round(cardH * 0.245), vAlign: 'top', size: 25, w: 700,
+        f: 'Cairo', color: E.rgba(c1, 0.62), align: 'center'
+      });
+    }
+
+    E.para(ctx, {
+      t: D.headline || '', x: cx, y: cardY + Math.round(cardH * 0.325),
+      maxW: cardW - 2 * Math.round(W * 0.075), size: 80, min: 42, maxLines: 2, lh: 1.34,
+      w: 700, f: 'Aref Ruqaa', color: inkOnCard, align: 'center', vAlign: 'top',
+      balance: true, wordGap: 0.2
+    });
+
+    var dy = cardY + Math.round(cardH * 0.645);
+    E.leader(ctx, cx + Math.round(cardW * 0.25), cx - Math.round(cardW * 0.25), dy, E.rgba(c1, 0.30), 3, 12);
+
+    var items = lines(D.sub);
+    var n = Math.min(items.length, 3);
+    var icons = ['cup', 'cake', 'bean'];
+    var lh = Math.round(cardH * 0.098);
+    var ly = dy + Math.round(cardH * 0.072);
+    for (var i = 0; i < n; i++) {
+      var iy = ly + i * lh;
+      ART.icon(ctx, icons[i % 3], cx - Math.round(cardW * 0.315), iy, Math.round(H * 0.033), E.ensure(c1, cream, 3.4), { sw: 2.2 });
+      E.text(ctx, {
+        t: items[i], x: cx + Math.round(cardW * 0.245), y: iy, vAlign: 'middle',
+        size: Math.round(H * 0.026), w: 700, f: 'Cairo', color: E.rgba(c1, 0.88), align: 'right'
+      });
+    }
+
+    var pillH = Math.round(H * 0.088);
+    var pillY = H - S.stripH - Math.round(H * 0.058) - pillH;
+    var pw = Math.min(W - 2 * m, Math.round(W * 0.64));
+    E.rrPath(ctx, cx - pw / 2, pillY, pw, pillH, pillH / 2);
+    ctx.fillStyle = A; ctx.fill();
+    if (D.phone) {
+      E.text(ctx, {
+        t: E.numeric(D.phone, D.digits), x: cx, y: pillY + pillH / 2, vAlign: 'middle',
+        size: Math.round(pillH * 0.42), w: 900, f: 'Cairo', color: P.onA, align: 'center'
+      });
+    }
+    if (D.address) {
+      E.text(ctx, {
+        t: D.address, x: cx, y: pillY - Math.round(H * 0.030), vAlign: 'bottom', size: 24, w: 600,
+        f: 'Cairo', color: E.rgba(onP, 0.62), align: 'center'
+      });
+    }
+    E.strip(ctx, S, D, { bg: E.mix(c1, '#000000', 0.18), color: E.rgba(onP, 0.5) });
+  }
+
   var LIST = [
     {
-      id: 'offer', name: 'عرض وخصم', hint: 'رقم كبير يشد العين',
+      id: 'offer', name: 'عرض وخصم', hint: 'رقم كبير يشد العين', photo: true,
       fields: {
         extra: { label: 'نسبة الخصم (رقم)', ph: '50' },
         headline: { label: 'العرض في سطر', ph: 'على كل المنتجات' },
@@ -2364,7 +2642,7 @@ function drawSchool(ctx, S, D) {
       draw: drawOffer
     },
     {
-      id: 'occasion', name: 'عيد ومناسبة', hint: 'خط عربي مزخرف',
+      id: 'occasion', name: 'عيد ومناسبة', hint: 'خط عربي مزخرف', photo: true,
       fields: {
         extra: { label: 'المناسبة', ph: 'عيد الفطر' },
         headline: { label: 'التهنئة', ph: 'كل عام وأنتم بخير' },
@@ -2382,7 +2660,7 @@ function drawSchool(ctx, S, D) {
       draw: drawBaby
     },
     {
-      id: 'opening', name: 'افتتاح', hint: 'فخم وكبير',
+      id: 'opening', name: 'افتتاح', hint: 'فخم وكبير', photo: true,
       fields: {
         extra: { label: 'تاريخ الافتتاح', ph: 'الجمعة 12 ديسمبر' },
         headline: { label: 'سطر عن الافتتاح', ph: 'فرعنا الجديد في سيدي جابر' },
@@ -2467,6 +2745,24 @@ function drawSchool(ctx, S, D) {
         sub: { label: 'أو سطور من غير أسعار', multi: true, ph: '' }
       },
       draw: drawSchool
+    },
+    {
+      id: 'pharmacy', name: 'صيدلية', hint: 'خدمات وتليفون كبير', sizes: ['post', 'story'],
+      fields: {
+        extra: { label: 'سطر صغير فوق العنوان', ph: 'خدمة ٢٤ ساعة' },
+        headline: { label: 'العنوان', ph: 'كل اللي محتاجه البيت' },
+        sub: { label: 'الخدمات — كل خدمة في سطر', multi: true, ph: 'روشتة ومستلزمات طبية\nقياس ضغط وسكر\nتوصيل الدوا لحد البيت' }
+      },
+      draw: drawPharmacy
+    },
+    {
+      id: 'cafe', name: 'كافيه ومطعم', hint: 'كارت كريمي على أرضية غامقة', sizes: ['post', 'story'], photo: true,
+      fields: {
+        extra: { label: 'سطر صغير فوق العنوان', ph: 'كل يوم من ٨ الصبح' },
+        headline: { label: 'العنوان', ph: 'قهوة على مزاجك' },
+        sub: { label: 'سطور — كل سطر بند', multi: true, ph: 'إسبريسو وقهوة تركي\nحلويات طازة كل يوم\nفطار من ٨ لـ ١١' }
+      },
+      draw: drawCafe
     }
   ];
 
@@ -2563,6 +2859,16 @@ window.SAMPLES = {
     shop: 'مكتبة النور', headline: 'كل مستلزمات المدرسة', extra: '٢٥٪',
     rows: 'كشكول ٦٠ ورقة - 35\nشنطة مدرسية - 240\nعلبة ألوان - 60\nمقلمة - 45\nكراسة رسم - 30',
     sub: '', phone: '0106 332 8899', address: 'شارع ٤٥ — العجمي', c1: '#1B3A5C', c2: '#E8A33D'
+  },
+  pharmacy: {
+    shop: 'صيدلية النيل', headline: 'كل اللي محتاجه البيت', extra: 'خدمة ٢٤ ساعة',
+    sub: 'روشتة ومستلزمات طبية\nقياس ضغط وسكر\nتوصيل الدوا لحد البيت',
+    phone: '0100 445 7711', address: 'شارع جمال عبد الناصر — سموحة', c1: '#0E5A4A', c2: '#E2C044'
+  },
+  cafe: {
+    shop: 'كافيه ٩٠', headline: 'قهوة على مزاجك', extra: 'كل يوم من ٨ الصبح',
+    sub: 'إسبريسو وقهوة تركي\nحلويات طازة كل يوم\nفطار من ٨ لـ ١١',
+    phone: '0106 900 0190', address: 'شارع مصطفى كامل — سيدي جابر', c1: '#2A1A12', c2: '#D9A05B'
   }
 };
 
@@ -2797,6 +3103,46 @@ window.SAMPLES = {
     }, 'image/png');
   }
 
+  /* ---------- كل المقاسات في ملف واحد ---------- */
+  function fnameFor(size) {
+    var sz = TPL.SIZES[size] || TPL.SIZES.post;
+    return 'poster-' + state.template + '-' + sz.w + 'x' + sz.h + '.png';
+  }
+  function sizesOf(t) {
+    return (t && t.sizes) || ['post', 'story'];
+  }
+  function saveAll() {
+    if (!window.ZIP) { toast('مش عارف أجهز الملف، جرّب «نزّل الصورة»'); return; }
+    var t = tplOf(state.template), list = sizesOf(t);
+    toast('بنجهز ' + list.length + ' مقاس…');
+    var jobs = list.map(function (k) {
+      var c = document.createElement('canvas');
+      var d = data(); d.size = k;
+      TPL.render(c, d);
+      return new Promise(function (res) {
+        c.toBlob(function (b) {
+          if (!b) { res(null); return; }
+          b.arrayBuffer().then(function (buf) {
+            res({ name: fnameFor(k), bytes: new Uint8Array(buf) });
+          });
+        }, 'image/png');
+      });
+    });
+    Promise.all(jobs).then(function (files) {
+      files = files.filter(Boolean);
+      if (!files.length) { toast('مش عارف أجهز الملف، جرّب تاني'); return; }
+      var blob = window.ZIP.make(files);
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'posters-' + state.template + '.zip';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+      toast('نزلت ' + files.length + ' صورة في ملف واحد');
+    }).catch(function () {
+      toast('مش عارف أجهز الملف، جرّب «نزّل الصورة»');
+    });
+  }
+
   function sharePNG() {
     draw();
     canvas.toBlob(function (blob) {
@@ -2863,6 +3209,8 @@ window.SAMPLES = {
       toast('مثال جاهز — عدّل عليه براحتك');
     });
     $('btnSave').addEventListener('click', savePNG);
+    var all = $('btnSaveAll');
+    if (all) all.addEventListener('click', saveAll);
     $('btnShare').addEventListener('click', sharePNG);
     $('iosClose').addEventListener('click', function () { $('iosHint').hidden = true; });
   }
@@ -2914,4 +3262,4 @@ window.SAMPLES = {
 
 </script>
 </body>
-</html>
+  </html>
