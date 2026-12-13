@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F3D2E">
+<title>بوستر شوب — بوست لمحلك في دقيقة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400..900&family=Lalezar&family=Reem+Kufi:wght@400..700&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark">ب</span>
+    <div>
+      <h1>بوستر شوب</h1>
+      <p>بوست لمحلك في دقيقة</p>
+    </div>
+  </div>
+  <button class="ghost" id="btnSample" type="button">جرّب مثال</button>
+</header>
+
+<main>
+  <section class="stage">
+    <div class="canvasWrap"><canvas id="poster"></canvas></div>
+    <div class="sizes" id="sizes">
+      <button type="button" data-size="post" class="on">بوست ١٠٨٠×١٣٥٠</button>
+      <button type="button" data-size="story">ستوري ١٠٨٠×١٩٢٠</button>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>اختار القالب</h2>
+    <div class="tpls" id="tpls"></div>
+  </section>
+
+  <section class="block">
+    <h2>بيانات المحل</h2>
+    <label class="field">
+      <span>اسم المحل</span>
+      <input id="f-shop" type="text" maxlength="42" placeholder="مثال: سوبر ماركت الأمانة">
+    </label>
+    <label class="field">
+      <span>التليفون</span>
+      <input id="f-phone" type="tel" inputmode="tel" maxlength="24" placeholder="0100 123 4567">
+    </label>
+    <label class="field">
+      <span>العنوان (اختياري)</span>
+      <input id="f-address" type="text" maxlength="60" placeholder="سموحة — الإسكندرية">
+    </label>
+  </section>
+
+  <section class="block">
+    <h2 id="tplName">كلام البوست</h2>
+    <div id="tplFields"></div>
+  </section>
+
+  <section class="block">
+    <h2>لوجو وألوان</h2>
+    <div class="logoRow">
+      <label class="upload" for="f-logo">
+        <span id="logoLabel">ارفع لوجو المحل</span>
+        <input id="f-logo" type="file" accept="image/*">
+      </label>
+      <button class="ghost small" id="btnNoLogo" type="button">شيل اللوجو</button>
+    </div>
+    <p class="hint" id="logoHint">من غير لوجو؟ هنحط أول حرف من اسم المحل في مربع بلون المحل.</p>
+
+    <div class="colors">
+      <label class="color">
+        <input id="f-c1" type="color" value="#0F3D2E">
+        <span>اللون الأساسي</span>
+      </label>
+      <label class="color">
+        <input id="f-c2" type="color" value="#E0B347">
+        <span>اللون التاني</span>
+      </label>
+    </div>
+    <div class="palettes" id="palettes"></div>
+  </section>
+
+  <section class="block">
+    <h2>تفاصيل</h2>
+    <div class="switchRow">
+      <span>أرقام البوست</span>
+      <div class="seg" id="digits">
+        <button type="button" data-digits="latin" class="on">123</button>
+        <button type="button" data-digits="ar">١٢٣</button>
+      </div>
+    </div>
+    <div class="switchRow">
+      <span>شريط "اتعمل بـ" تحت</span>
+      <label class="toggle"><input id="f-strip" type="checkbox" checked><i></i></label>
+    </div>
+    <label class="field" id="stripTextBox">
+      <span>كلام الشريط</span>
+      <input id="f-stripText" type="text" maxlength="40" placeholder="اتعمل بـ Qamar Art Work">
+    </label>
+  </section>
+
+  <div class="spacer"></div>
+</main>
+
+<div class="bar">
+  <button class="primary" id="btnSave" type="button">نزّل الصورة</button>
+  <button class="ghost" id="btnShare" type="button">مشاركة</button>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="iosHint" id="iosHint" hidden>
+  <p>الصورة اتحفظت في تاب جديد. اضغط عليها مطول وبعدين «حفظ الصورة».</p>
+  <button type="button" class="primary" id="iosClose">تمام</button>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
