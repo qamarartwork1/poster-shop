@@ -1771,7 +1771,7 @@ window.TPL = (function () {
         vAlign: 'middle', size: 24, w: 800, f: 'Cairo', color: A, align: 'right'
       });
       E.para(ctx, {
-        t: it, x: right - 68, y: ry + rowH / 2, maxW: W - 2 * m - 80, size: 35, min: 24,
+        t: it, x: right - 68, y: ry + rowH / 2, maxW: W - 2 * m - 168, size: 35, min: 24,
         maxLines: 1, lh: 1.4, w: 700, f: 'Cairo', color: inkC, align: 'right', vAlign: 'middle'
       });
     });
@@ -1829,14 +1829,14 @@ window.TPL = (function () {
       f: 'Cairo', color: P.onA, align: 'center'
     });
     E.para(ctx, {
-      t: D.headline || 'قايمة الأكل', x: W - m, y: Math.round(bandH * 0.50), maxW: W - 2 * m,
-      size: 84, min: 44, maxLines: 1, lh: 1.2, w: 900, f: 'Cairo', color: P.onP, align: 'right',
+      t: D.headline || 'قايمة الأكل', x: W - m, y: Math.round(bandH * 0.455), maxW: W - 2 * m,
+      size: 78, min: 42, maxLines: 1, lh: 1.2, w: 900, f: 'Cairo', color: P.onP, align: 'right',
       vAlign: 'top', balance: true
     });
-    ART.row(ctx, ['cutlery', 'fire', 'cup'], m + 104, Math.round(bandH * 0.62), 46, 30, E.rgba(P.onP, 0.9), { sw: 2 });
+    ART.row(ctx, ['cutlery', 'fire', 'cup'], m + 300, pillY + pillH / 2, 40, 26, E.rgba(P.onP, 0.9), { sw: 2 });
     if (D.sub) {
       E.text(ctx, {
-        t: D.sub, x: W - m, y: bandH - 58, vAlign: 'bottom', size: 30, w: 600, f: 'Cairo',
+        t: D.sub, x: W - m, y: Math.round(bandH * 0.885), vAlign: 'bottom', size: 29, w: 600, f: 'Cairo',
         color: E.rgba(P.onP, 0.85), align: 'right'
       });
     }
@@ -2118,9 +2118,10 @@ window.TPL = (function () {
     bullets.forEach(function (b, i) {
       var yy = by + i * bStep;
       ART.icon(ctx, rIcons[i] || 'check', W - m - bSize * 0.62, yy + bSize * 0.42, bSize * 1.72, A, { sw: 2.5 });
-      E.text(ctx, {
-        t: b, x: W - m - bSize * 1.6, y: yy + bSize * 0.42, vAlign: 'middle', size: bSize, w: 700,
-        f: 'Cairo', color: P.ink, align: 'right'
+      E.para(ctx, {
+        t: b, x: W - m - bSize * 1.95, y: yy + bSize * 0.42, maxW: W - 2 * m - bSize * 2.4,
+        size: bSize, min: Math.round(bSize * 0.78), maxLines: 1, lh: 1.4, w: 700,
+        f: 'Cairo', color: P.ink, align: 'right', vAlign: 'middle'
       });
     });
     ctx.fillStyle = c1; ctx.fillRect(0, bandY, W, bandH);
@@ -2518,10 +2519,11 @@ function drawSchool(ctx, S, D) {
     for (var i = 0; i < n; i++) {
       var ry = startY + i * rowH, cy = ry + rowH / 2;
       ART.icon(ctx, 'check', W - m - iconS / 2, cy, iconS, tick, { sw: 2.4 });
-      E.text(ctx, {
-        t: items[i], x: W - m - iconS - 26, y: cy, vAlign: 'middle',
-        size: Math.round(Math.min(H * 0.036, rowH * 0.40)), w: 700, f: 'Cairo',
-        color: E.rgba(ink, 0.88), align: 'right'
+      E.para(ctx, {
+        t: items[i], x: W - m - iconS - 30, y: cy, maxW: W - 2 * m - iconS - 56,
+        size: Math.round(Math.min(H * 0.036, rowH * 0.40)), min: Math.round(H * 0.022),
+        maxLines: 1, lh: 1.4, w: 700, f: 'Cairo',
+        color: E.rgba(ink, 0.88), align: 'right', vAlign: 'middle'
       });
       if (i < n - 1) {
         ctx.fillStyle = E.rgba(ink, 0.10);
@@ -2599,15 +2601,21 @@ function drawSchool(ctx, S, D) {
 
     var items = lines(D.sub);
     var n = Math.min(items.length, 3);
-    var icons = ['cup', 'cake', 'bean'];
+    var icons = ['cup', 'cake', 'clock'];
     var lh = Math.round(cardH * 0.098);
     var ly = dy + Math.round(cardH * 0.072);
+    var padX = Math.round(cardW * 0.085);
+    var iconS = Math.round(H * 0.032);
+    var rowR = cardX + cardW - padX;
+    var textR = rowR - iconS - Math.round(cardW * 0.040);
+    var textW = textR - (cardX + padX);
     for (var i = 0; i < n; i++) {
       var iy = ly + i * lh;
-      ART.icon(ctx, icons[i % 3], cx - Math.round(cardW * 0.315), iy, Math.round(H * 0.033), E.ensure(c1, cream, 3.4), { sw: 2.2 });
-      E.text(ctx, {
-        t: items[i], x: cx + Math.round(cardW * 0.245), y: iy, vAlign: 'middle',
-        size: Math.round(H * 0.026), w: 700, f: 'Cairo', color: E.rgba(c1, 0.88), align: 'right'
+      ART.icon(ctx, icons[i % 3], rowR - iconS / 2, iy, iconS, E.ensure(c1, cream, 3.4), { sw: 2.2 });
+      E.para(ctx, {
+        t: items[i], x: textR, y: iy, maxW: textW, size: Math.round(H * 0.027),
+        min: Math.round(H * 0.018), maxLines: 1, lh: 1.4, w: 700, f: 'Cairo',
+        color: E.rgba(c1, 0.88), align: 'right', vAlign: 'middle'
       });
     }
 
@@ -3262,4 +3270,4 @@ window.SAMPLES = {
 
 </script>
 </body>
-  </html>
+        </html>
